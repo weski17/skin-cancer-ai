@@ -5,32 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ee334855-540b-4d39-9378-e2d7ed6cc877" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/data/augmentierung.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/data/normalize_npy.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/data/testing_anzahl.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/reports/MS1/Augmentierung.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shillScriptWSL.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/train_skin_cancer_cnn.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/skin-cancer-ai.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/skin-cancer-ai.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/data/Augmentiert/akiec/akiec.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/data/Augmentiert/bcc/bcc.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/data/Augmentiert/bkl/bkl.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/data/Augmentiert/df/df.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/data/Augmentiert/mel/mel.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/data/Augmentiert/nv/nv.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/data/Augmentiert/vasc/vasc.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/normalize_ordnerd.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/processed/HAM10000_metadataP.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/processed/HAM10000_metadata.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/test_Label_check.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/test_Skallieren_check.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/test_augmentierung.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/test_cluster.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/test_label_remove.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/test_npy.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/test_skalieren.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/reports/MS1/Verteilung.png" beforeDir="false" afterPath="$PROJECT_DIR$/reports/MS1/Verteilung.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/reports/MS1/test_Cluster.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -109,7 +84,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1743198443412</updated>
-      <workItem from="1743198444518" duration="15801000" />
+      <workItem from="1743198444518" duration="16165000" />
     </task>
     <servers />
   </component>
