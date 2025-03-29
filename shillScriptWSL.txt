@@ -1,0 +1,4 @@
+python /mnt/c/Users/Wael/Desktop/Projekts/skin-cancer-ai/train_skin_cancer_cnn.py
+
+
+source ~/tf-gpu/bin/activate

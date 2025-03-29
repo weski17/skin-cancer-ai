@@ -1,0 +1,18 @@
+Zuordnung von Klassenindizes zu Klassenbezeichnungen:
+
+Index 0: akiec
+Index 1: bcc
+Index 2: bkl
+Index 3: df
+Index 4: mel
+Index 5: nv
+Index 6: vasc
+
+Für One-Hot-Encoded Labels bedeutet das:
+akiec: [1, 0, 0, 0, 0, 0, 0]
+bcc: [0, 1, 0, 0, 0, 0, 0]
+bkl: [0, 0, 1, 0, 0, 0, 0]
+df: [0, 0, 0, 1, 0, 0, 0]
+mel: [0, 0, 0, 0, 1, 0, 0]
+nv: [0, 0, 0, 0, 0, 1, 0]
+vasc: [0, 0, 0, 0, 0, 0, 1]
