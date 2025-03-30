@@ -1,0 +1,40 @@
+2025-03-30 21:28:34,818 - INFO: Start der Datensatzvalidierung: C:\Users\Wael\Desktop\Projekts\skin-cancer-ai\data\balanced_4081_augmented
+2025-03-30 21:28:34,818 - INFO: 
+=== Validiere Klasse: akiec ===
+2025-03-30 21:28:34,824 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-30 21:28:34,835 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-30 21:28:37,330 - INFO: ✅ Klasse akiec erfolgreich validiert!
+2025-03-30 21:28:37,331 - INFO: 
+=== Validiere Klasse: bcc ===
+2025-03-30 21:28:37,336 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-30 21:28:37,348 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-30 21:28:39,769 - INFO: ✅ Klasse bcc erfolgreich validiert!
+2025-03-30 21:28:39,770 - INFO: 
+=== Validiere Klasse: bkl ===
+2025-03-30 21:28:39,775 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-30 21:28:39,786 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-30 21:28:42,338 - INFO: ✅ Klasse bkl erfolgreich validiert!
+2025-03-30 21:28:42,338 - INFO: 
+=== Validiere Klasse: df ===
+2025-03-30 21:28:42,343 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-30 21:28:42,353 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-30 21:28:44,595 - INFO: ✅ Klasse df erfolgreich validiert!
+2025-03-30 21:28:44,596 - INFO: 
+=== Validiere Klasse: mel ===
+2025-03-30 21:28:44,601 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-30 21:28:44,612 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-30 21:28:46,937 - INFO: ✅ Klasse mel erfolgreich validiert!
+2025-03-30 21:28:46,937 - INFO: 
+=== Validiere Klasse: nv ===
+2025-03-30 21:28:46,941 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-30 21:28:46,950 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-30 21:28:49,237 - INFO: ✅ Klasse nv erfolgreich validiert!
+2025-03-30 21:28:49,238 - INFO: 
+=== Validiere Klasse: vasc ===
+2025-03-30 21:28:49,243 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-30 21:28:49,253 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-30 21:28:51,408 - INFO: ✅ Klasse vasc erfolgreich validiert!
+2025-03-30 21:28:51,408 - INFO: 
+✅ DATENSATZ-VALIDIERUNG ERFOLGREICH!
+2025-03-30 21:28:51,408 - INFO: Alle 7 Klassen wurden erfolgreich validiert.
+2025-03-30 21:28:51,408 - INFO: Jede Klasse hat genau 4081 Bilder und zugehörige CSV-Einträge.
