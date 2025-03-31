@@ -1,40 +1,141 @@
-2025-03-30 21:28:34,818 - INFO: Start der Datensatzvalidierung: C:\Users\Wael\Desktop\Projekts\skin-cancer-ai\data\balanced_4081_augmented
-2025-03-30 21:28:34,818 - INFO: 
+2025-03-31 07:46:46,472 - INFO: Start der Datensatzvalidierung: C:\Users\Wael\Desktop\Projekts\skin-cancer-ai\data\balanced_4081_augmented
+2025-03-31 07:46:46,473 - INFO: 
 === Validiere Klasse: akiec ===
-2025-03-30 21:28:34,824 - INFO: CSV-Datei gelesen: 4081 Einträge
-2025-03-30 21:28:34,835 - INFO: Bilder im Verzeichnis gefunden: 4081
-2025-03-30 21:28:37,330 - INFO: ✅ Klasse akiec erfolgreich validiert!
-2025-03-30 21:28:37,331 - INFO: 
+2025-03-31 07:46:46,488 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:46:46,642 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:46:51,635 - INFO: ✅ Klasse akiec erfolgreich validiert!
+2025-03-31 07:46:51,636 - INFO: 
 === Validiere Klasse: bcc ===
-2025-03-30 21:28:37,336 - INFO: CSV-Datei gelesen: 4081 Einträge
-2025-03-30 21:28:37,348 - INFO: Bilder im Verzeichnis gefunden: 4081
-2025-03-30 21:28:39,769 - INFO: ✅ Klasse bcc erfolgreich validiert!
-2025-03-30 21:28:39,770 - INFO: 
+2025-03-31 07:46:51,642 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:46:51,758 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:46:56,557 - INFO: ✅ Klasse bcc erfolgreich validiert!
+2025-03-31 07:46:56,558 - INFO: 
 === Validiere Klasse: bkl ===
-2025-03-30 21:28:39,775 - INFO: CSV-Datei gelesen: 4081 Einträge
-2025-03-30 21:28:39,786 - INFO: Bilder im Verzeichnis gefunden: 4081
-2025-03-30 21:28:42,338 - INFO: ✅ Klasse bkl erfolgreich validiert!
-2025-03-30 21:28:42,338 - INFO: 
+2025-03-31 07:46:56,564 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:46:56,724 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:47:01,750 - INFO: ✅ Klasse bkl erfolgreich validiert!
+2025-03-31 07:47:01,750 - INFO: 
 === Validiere Klasse: df ===
-2025-03-30 21:28:42,343 - INFO: CSV-Datei gelesen: 4081 Einträge
-2025-03-30 21:28:42,353 - INFO: Bilder im Verzeichnis gefunden: 4081
-2025-03-30 21:28:44,595 - INFO: ✅ Klasse df erfolgreich validiert!
-2025-03-30 21:28:44,596 - INFO: 
+2025-03-31 07:47:01,757 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:47:01,911 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:47:06,717 - INFO: ✅ Klasse df erfolgreich validiert!
+2025-03-31 07:47:06,719 - INFO: 
 === Validiere Klasse: mel ===
-2025-03-30 21:28:44,601 - INFO: CSV-Datei gelesen: 4081 Einträge
-2025-03-30 21:28:44,612 - INFO: Bilder im Verzeichnis gefunden: 4081
-2025-03-30 21:28:46,937 - INFO: ✅ Klasse mel erfolgreich validiert!
-2025-03-30 21:28:46,937 - INFO: 
+2025-03-31 07:47:06,725 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:47:06,863 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:47:12,444 - INFO: ✅ Klasse mel erfolgreich validiert!
+2025-03-31 07:47:12,445 - INFO: 
 === Validiere Klasse: nv ===
-2025-03-30 21:28:46,941 - INFO: CSV-Datei gelesen: 4081 Einträge
-2025-03-30 21:28:46,950 - INFO: Bilder im Verzeichnis gefunden: 4081
-2025-03-30 21:28:49,237 - INFO: ✅ Klasse nv erfolgreich validiert!
-2025-03-30 21:28:49,238 - INFO: 
+2025-03-31 07:47:12,449 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:47:12,654 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:47:17,656 - INFO: ✅ Klasse nv erfolgreich validiert!
+2025-03-31 07:47:17,656 - INFO: 
 === Validiere Klasse: vasc ===
-2025-03-30 21:28:49,243 - INFO: CSV-Datei gelesen: 4081 Einträge
-2025-03-30 21:28:49,253 - INFO: Bilder im Verzeichnis gefunden: 4081
-2025-03-30 21:28:51,408 - INFO: ✅ Klasse vasc erfolgreich validiert!
-2025-03-30 21:28:51,408 - INFO: 
+2025-03-31 07:47:17,663 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:47:17,917 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:47:22,513 - INFO: ✅ Klasse vasc erfolgreich validiert!
+2025-03-31 07:47:22,513 - INFO: 
 ✅ DATENSATZ-VALIDIERUNG ERFOLGREICH!
-2025-03-30 21:28:51,408 - INFO: Alle 7 Klassen wurden erfolgreich validiert.
-2025-03-30 21:28:51,408 - INFO: Jede Klasse hat genau 4081 Bilder und zugehörige CSV-Einträge.
+2025-03-31 07:47:22,513 - INFO: Alle 7 Klassen wurden erfolgreich validiert.
+2025-03-31 07:47:22,513 - INFO: Jede Klasse hat genau 4081 Bilder und zugehörige CSV-Einträge.
+2025-03-31 07:47:58,756 - INFO: Start der Datensatzvalidierung: C:\Users\Wael\Desktop\Projekts\skin-cancer-ai\data\balanced_4081_augmented
+2025-03-31 07:47:58,757 - INFO: 
+=== Validiere Klasse: akiec ===
+2025-03-31 07:47:58,764 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:47:58,775 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:48:01,113 - INFO: ✅ Klasse akiec erfolgreich validiert!
+2025-03-31 07:48:01,114 - INFO: 
+=== Validiere Klasse: bcc ===
+2025-03-31 07:48:01,119 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:48:01,129 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:48:03,487 - INFO: ✅ Klasse bcc erfolgreich validiert!
+2025-03-31 07:48:03,488 - INFO: 
+=== Validiere Klasse: bkl ===
+2025-03-31 07:48:03,493 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:48:03,504 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:48:05,832 - INFO: ✅ Klasse bkl erfolgreich validiert!
+2025-03-31 07:48:05,832 - INFO: 
+=== Validiere Klasse: df ===
+2025-03-31 07:48:05,837 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:48:05,848 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:48:08,221 - INFO: ✅ Klasse df erfolgreich validiert!
+2025-03-31 07:48:08,222 - INFO: 
+=== Validiere Klasse: mel ===
+2025-03-31 07:48:08,226 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:48:08,238 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:48:10,660 - INFO: ✅ Klasse mel erfolgreich validiert!
+2025-03-31 07:48:10,661 - INFO: 
+=== Validiere Klasse: nv ===
+2025-03-31 07:48:10,665 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:48:10,675 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:48:13,008 - INFO: ✅ Klasse nv erfolgreich validiert!
+2025-03-31 07:48:13,009 - INFO: 
+=== Validiere Klasse: vasc ===
+2025-03-31 07:48:13,015 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:48:13,025 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:48:15,199 - INFO: ✅ Klasse vasc erfolgreich validiert!
+2025-03-31 07:48:15,199 - INFO: 
+✅ DATENSATZ-VALIDIERUNG ERFOLGREICH!
+2025-03-31 07:48:15,199 - INFO: Alle 7 Klassen wurden erfolgreich validiert.
+2025-03-31 07:48:15,200 - INFO: Jede Klasse hat genau 4081 Bilder und zugehörige CSV-Einträge.
+2025-03-31 07:48:15,200 - INFO: 
+=== Prüfe NPY-Dateien im Verzeichnis: C:\Users\Wael\Desktop\Projekts\skin-cancer-ai\data\model_data\npy_files ===
+2025-03-31 07:48:31,905 - INFO: Start der Datensatzvalidierung: C:\Users\Wael\Desktop\Projekts\skin-cancer-ai\data\balanced_4081_augmented
+2025-03-31 07:48:31,905 - INFO: 
+=== Validiere Klasse: akiec ===
+2025-03-31 07:48:31,913 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:48:31,925 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:48:34,321 - INFO: ✅ Klasse akiec erfolgreich validiert!
+2025-03-31 07:48:34,322 - INFO: 
+=== Validiere Klasse: bcc ===
+2025-03-31 07:48:34,327 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:48:34,338 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:48:36,626 - INFO: ✅ Klasse bcc erfolgreich validiert!
+2025-03-31 07:48:36,627 - INFO: 
+=== Validiere Klasse: bkl ===
+2025-03-31 07:48:36,633 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:48:36,644 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:48:38,972 - INFO: ✅ Klasse bkl erfolgreich validiert!
+2025-03-31 07:48:38,973 - INFO: 
+=== Validiere Klasse: df ===
+2025-03-31 07:48:38,981 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:48:38,995 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:48:41,229 - INFO: ✅ Klasse df erfolgreich validiert!
+2025-03-31 07:48:41,230 - INFO: 
+=== Validiere Klasse: mel ===
+2025-03-31 07:48:41,235 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:48:41,246 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:48:43,567 - INFO: ✅ Klasse mel erfolgreich validiert!
+2025-03-31 07:48:43,568 - INFO: 
+=== Validiere Klasse: nv ===
+2025-03-31 07:48:43,572 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:48:43,582 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:48:45,879 - INFO: ✅ Klasse nv erfolgreich validiert!
+2025-03-31 07:48:45,879 - INFO: 
+=== Validiere Klasse: vasc ===
+2025-03-31 07:48:45,885 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 07:48:45,896 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 07:48:48,049 - INFO: ✅ Klasse vasc erfolgreich validiert!
+2025-03-31 07:48:48,049 - INFO: 
+✅ DATENSATZ-VALIDIERUNG ERFOLGREICH!
+2025-03-31 07:48:48,049 - INFO: Alle 7 Klassen wurden erfolgreich validiert.
+2025-03-31 07:48:48,049 - INFO: Jede Klasse hat genau 4081 Bilder und zugehörige CSV-Einträge.
+2025-03-31 07:48:48,049 - INFO: 
+=== Prüfe NPY-Dateien im Verzeichnis: C:\Users\Wael\Desktop\Projekts\skin-cancer-ai\data\model_data\npy_files ===
+2025-03-31 07:48:48,057 - INFO: ✅ Train-Set: 19992 Samples
+2025-03-31 07:48:48,057 - INFO: ✅ Val-Set: 4284 Samples
+2025-03-31 07:48:48,058 - INFO: ✅ Test-Set: 4291 Samples
+2025-03-31 07:48:48,058 - INFO: → Erwartete Gesamtanzahl: 28567
+2025-03-31 07:48:48,058 - INFO: Train: 19992 Samples (70.0%)
+2025-03-31 07:48:48,058 - INFO: Val: 4284 Samples (15.0%)
+2025-03-31 07:48:48,058 - INFO: Test: 4291 Samples (15.0%)
+2025-03-31 09:27:40,537 - INFO: Start der Datensatzvalidierung: C:\Users\Wael\Desktop\Projekts\skin-cancer-ai\data\balanced_4081_augmented
+2025-03-31 09:27:40,539 - INFO: 
+=== Validiere Klasse: akiec ===
+2025-03-31 09:27:40,549 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 09:27:40,762 - INFO: Bilder im Verzeichnis gefunden: 4081
+2025-03-31 09:27:45,647 - INFO: ✅ Klasse akiec erfolgreich validiert!
+2025-03-31 09:27:45,648 - INFO: 
+=== Validiere Klasse: bcc ===
+2025-03-31 09:27:45,653 - INFO: CSV-Datei gelesen: 4081 Einträge
+2025-03-31 09:27:45,866 - INFO: Bilder im Verzeichnis gefunden: 4081

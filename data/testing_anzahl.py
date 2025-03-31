@@ -3,6 +3,7 @@ import pandas as pd
 import cv2
 import logging
 import sys
+import numpy as np
 from pathlib import Path
 
 # Logging-Konfiguration
@@ -176,6 +177,57 @@ def main():
     return all_valid
 
 
+def validate_npy_data(npy_dir, expected_total=None):
+    logging.info(f"\n=== Prüfe NPY-Dateien im Verzeichnis: {npy_dir} ===")
+    required_files = ['trainX.npy', 'trainY.npy', 'valX.npy', 'valY.npy', 'testX.npy', 'testY.npy']
+    all_ok = True
+
+    # 1. Existenzprüfung
+    for fname in required_files:
+        path = os.path.join(npy_dir, fname)
+        if not os.path.exists(path):
+            logging.error(f"❌ Datei fehlt: {fname}")
+            all_ok = False
+
+    if not all_ok:
+        return False
+
+    # 2. Lade Daten
+    data = {f.split('.')[0]: np.load(os.path.join(npy_dir, f), mmap_mode='r') for f in required_files}
+
+    # 3. Prüfungen
+    sets = ['train', 'val', 'test']
+    total_samples = 0
+    for s in sets:
+        X, Y = data[f"{s}X"], data[f"{s}Y"]
+        total_samples += len(X)
+
+        if len(X) != len(Y):
+            logging.error(f"❌ {s.upper()}: Anzahl von X und Y stimmt nicht überein ({len(X)} vs {len(Y)})")
+            all_ok = False
+        else:
+            logging.info(f"✅ {s.capitalize()}-Set: {len(X)} Samples")
+
+    # 4. Verteilung prüfen (optional)
+    if expected_total:
+        logging.info(f"→ Erwartete Gesamtanzahl: {expected_total}")
+        for s in sets:
+            count = len(data[f"{s}X"])
+            pct = (count / expected_total) * 100
+            logging.info(f"{s.capitalize()}: {count} Samples ({pct:.1f}%)")
+
+    return all_ok
+
+
 if __name__ == "__main__":
     success = main()
-    exit(0 if success else 1)
+
+    # → NPY-Validierung hinzufügen
+    npy_dir = os.path.join(BASE_DATA_DIR, "model_data", "npy_files")
+    npy_ok = validate_npy_data(npy_dir, expected_total=28567)  # 19999 + 4284 + 4284
+
+    # → Kombiniere Ergebnisse
+    all_ok = success and npy_ok
+
+    # → Beende Programm mit entsprechendem Code
+    exit(0 if all_ok else 1)

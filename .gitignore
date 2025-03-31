@@ -1,3 +1,4 @@
 # Ignore all .jpg and .npy files
 *.jpg
 *.npy
+*.h5
