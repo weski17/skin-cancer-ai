@@ -24,3 +24,7 @@
 | **akiec** | Aktinische Keratose / Karzinom in situ   |
 | **vasc**  | Vaskuläre Läsion                         |
 | **df**    | Dermatofibrom                            |                
+
+
+EfficientNet
+ResNet50 

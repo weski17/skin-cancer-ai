@@ -4,9 +4,11 @@ import tensorflow as tf
 import numpy as np
 import matplotlib.pyplot as plt
 from datetime import datetime
-from sklearn.metrics import classification_report, precision_recall_fscore_support
+from sklearn.metrics import classification_report, precision_recall_fscore_support,confusion_matrix
 import json
 from tensorflow.keras import layers, models
+import seaborn as sns
+
 # GPU-Konfiguration
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 gpus = tf.config.experimental.list_physical_devices('GPU')
@@ -143,17 +145,188 @@ def create_leaky_relu_model(input_shape, num_classes):
 
     return model
 
+
+def create_leaky_relu_model_005(input_shape, num_classes):
+    """LeakyReLU mit alpha = 0.05"""
+    model = models.Sequential([
+        layers.Conv2D(32, (3, 3), padding='same', input_shape=input_shape),
+        layers.LeakyReLU(alpha=0.05),
+        layers.Conv2D(32, (3, 3), padding='same'),
+        layers.LeakyReLU(alpha=0.05),
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),
+
+        layers.Conv2D(64, (3, 3), padding='same'),
+        layers.LeakyReLU(alpha=0.05),
+        layers.Conv2D(64, (3, 3), padding='same'),
+        layers.LeakyReLU(alpha=0.05),
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),
+
+        layers.Conv2D(128, (3, 3), padding='same'),
+        layers.LeakyReLU(alpha=0.05),
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),
+
+        layers.Flatten(),
+        layers.Dense(256),
+        layers.LeakyReLU(alpha=0.05),
+        layers.Dropout(0.6),
+        layers.Dense(num_classes, activation='softmax')
+    ])
+
+    model.compile(
+        optimizer='adam',
+        loss='categorical_crossentropy',
+        metrics=['accuracy'],
+        jit_compile=True
+    )
+    return model
+
+def create_leaky_relu_model_015(input_shape, num_classes):
+    """LeakyReLU mit alpha = 0.15"""
+    model = models.Sequential([
+        layers.Conv2D(32, (3, 3), padding='same', input_shape=input_shape),
+        layers.LeakyReLU(alpha=0.15),
+        layers.Conv2D(32, (3, 3), padding='same'),
+        layers.LeakyReLU(alpha=0.15),
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),
+
+        layers.Conv2D(64, (3, 3), padding='same'),
+        layers.LeakyReLU(alpha=0.15),
+        layers.Conv2D(64, (3, 3), padding='same'),
+        layers.LeakyReLU(alpha=0.15),
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),
+
+        layers.Conv2D(128, (3, 3), padding='same'),
+        layers.LeakyReLU(alpha=0.15),
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),
+
+        layers.Flatten(),
+        layers.Dense(256),
+        layers.LeakyReLU(alpha=0.15),
+        layers.Dropout(0.6),
+        layers.Dense(num_classes, activation='softmax')
+    ])
+
+    model.compile(
+        optimizer='adam',
+        loss='categorical_crossentropy',
+        metrics=['accuracy'],
+        jit_compile=True
+    )
+    return model
+
+
+def create_leaky_relu_model_dropout_custom(input_shape, num_classes):
+    """CNN mit LeakyReLU, Dropout 0.3 und 0.6"""
+    model = models.Sequential([
+        # Block 1: 2 Conv Layers mit 32 Filtern
+        layers.Conv2D(32, (3, 3), padding='same', input_shape=input_shape),
+        layers.LeakyReLU(alpha=0.1),
+        layers.Conv2D(32, (3, 3), padding='same'),
+        layers.LeakyReLU(alpha=0.1),
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),  # angepasst
+
+        # Block 2: 2 Conv Layers mit 64 Filtern
+        layers.Conv2D(64, (3, 3), padding='same'),
+        layers.LeakyReLU(alpha=0.1),
+        layers.Conv2D(64, (3, 3), padding='same'),
+        layers.LeakyReLU(alpha=0.1),
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),  # angepasst
+
+        # Block 3: 1 Conv Layer mit 128 Filtern
+        layers.Conv2D(128, (3, 3), padding='same'),
+        layers.LeakyReLU(alpha=0.1),
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),  # angepasst
+
+        # Fully Connected Layers: 2 Dense Layers
+        layers.Flatten(),
+        layers.Dense(256),
+        layers.LeakyReLU(alpha=0.1),
+        layers.Dropout(0.6),  # angepasst
+        layers.Dense(num_classes, activation='softmax')
+    ])
+    model.compile(
+        optimizer='adam',
+        loss='categorical_crossentropy',
+        metrics=['accuracy'],
+        jit_compile=True
+    )
+
+
+    return model
+
+def create_leaky_relu_model_dropout_batchnormalization(input_shape, num_classes):
+    """CNN mit LeakyReLU, Dropout 0.3 und 0.6, plus BatchNormalization."""
+    model = models.Sequential([
+        # Block 1: 2 Conv Layers mit 32 Filtern
+        layers.Conv2D(32, (3, 3), padding='same', input_shape=input_shape),
+        layers.BatchNormalization(),    # <-- NEU
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.Conv2D(32, (3, 3), padding='same'),
+        layers.BatchNormalization(),    # <-- NEU
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),
+
+        # Block 2: 2 Conv Layers mit 64 Filtern
+        layers.Conv2D(64, (3, 3), padding='same'),
+        layers.BatchNormalization(),    # <-- NEU
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.Conv2D(64, (3, 3), padding='same'),
+        layers.BatchNormalization(),    # <-- NEU
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),
+
+        # Block 3: 1 Conv Layer mit 128 Filtern
+        layers.Conv2D(128, (3, 3), padding='same'),
+        layers.BatchNormalization(),    # <-- NEU
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),
+
+        # Fully Connected Layers: 2 Dense Layers
+        layers.Flatten(),
+        layers.Dense(256),
+        layers.BatchNormalization(),    # <-- NEU
+        layers.LeakyReLU(alpha=0.1),
+        layers.Dropout(0.6),
+        layers.Dense(num_classes, activation='softmax')
+    ])
+
+    model.compile(
+        optimizer='adam',
+        loss='categorical_crossentropy',
+        metrics=['accuracy'],
+        jit_compile=True
+    )
+
+    return model
+
 # Modelldictionary - Füge weitere Modelle nach Bedarf hinzu
 MODEL_DICT = {
-    "base": {
-        "name": "base_model",
-        "description": "Basismodell ohne Änderungen",
-        "create_fn": create_base_model
+    "leaky_010_batchNormalization": {
+        "name": "leaky_relu_010_D3_D7_batchNormalization",
+        "description": "LeakyReLU mit alpha = 0.1 und Dropout 0.3 vor Conv-Layern sowie 0.6 vor Dense-Layer plus BatchNormalization.plus BatchNormalization.",
+        "create_fn": create_leaky_relu_model_dropout_batchnormalization
     },
-    "leaky": {
-        "name": "leaky_relu_model",
-        "description": "LeakyReLU Aktivierung",
-        "create_fn": create_leaky_relu_model
+    "leaky_015": {
+        "name": "leaky_relu_015",
+        "description": "LeakyReLU mit alpha = 0.15 und dropout 0.3 vor conv und 0.6 vor dense",
+        "create_fn": create_leaky_relu_model_015
     }
 }
 
@@ -232,14 +405,14 @@ def train_model(model_key):
             mode='max'
         ),
         tf.keras.callbacks.EarlyStopping(
-            monitor='val_accuracy',
-            patience=6,
+            monitor='val_loss',
+            patience=3,
             restore_best_weights=True
         ),
         tf.keras.callbacks.ReduceLROnPlateau(
             monitor='val_loss',
             factor=0.5,
-            patience=3,
+            patience=2,
             min_lr=1e-6
         ),
         tf.keras.callbacks.TensorBoard(
@@ -307,11 +480,10 @@ def train_model(model_key):
             model,
             to_file=os.path.join(viz_dir, 'model_architecture.png'),
             show_shapes=True,
-            show_dtype=True,
+            show_dtype=False,
             show_layer_names=True,
-            rankdir='TB',
-            expand_nested=True,
-            dpi=96
+            rankdir='LR',  #  'LR' = Left-Right
+            dpi=160
         )
         print("Modellarchitektur wurde visualisiert!")
     except Exception as e:
@@ -379,6 +551,24 @@ def train_model(model_key):
     plt.tight_layout()
     plt.savefig(os.path.join(viz_dir, 'class_distribution.png'), dpi=300)
     plt.close()
+
+    cm = confusion_matrix(y_true, y_pred)
+
+    plt.figure(figsize=(10, 8))
+    sns.heatmap(cm, annot=True, fmt="d", cmap="Blues",
+                xticklabels=class_names_list,
+                yticklabels=class_names_list)
+
+    plt.xlabel("Vorhergesagte Klasse")
+    plt.ylabel("Wahre Klasse")
+    plt.title(f"Konfusionsmatrix - {model_name}")
+    plt.tight_layout()
+
+    conf_matrix_path = os.path.join(viz_dir, 'confusion_matrix.png')
+    plt.savefig(conf_matrix_path, dpi=300)
+    plt.close()
+    print(f"Konfusionsmatrix gespeichert unter: {conf_matrix_path}")
+
 
     # Zähle Parameter
     trainable_params = sum(np.prod(w.shape) for w in model.trainable_weights)

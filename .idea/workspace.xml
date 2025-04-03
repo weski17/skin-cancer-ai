@@ -5,20 +5,21 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ee334855-540b-4d39-9378-e2d7ed6cc877" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/model/cnn_base_infrastructure.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/model/main_experiment.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/model/variant_models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/model/evaluate_model.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/dataset_augmentation.log" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/dataset_validation.log" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/model_data/npy_files/sample_images.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/testing_anzahl.py" beforeDir="false" afterPath="$PROJECT_DIR$/data/testing_anzahl.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/model/custom_cnn.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/best_model.h5" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/final_model.h5" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/training_history.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/shillScriptWSL.txt" beforeDir="false" afterPath="$PROJECT_DIR$/shillScriptWSL.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Notizen.md" beforeDir="false" afterPath="$PROJECT_DIR$/Notizen.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/augmentierung.py" beforeDir="false" afterPath="$PROJECT_DIR$/data/augmentierung.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/balanced_4081_augmented/akiec_labels.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/balanced_4081_augmented/akiec_labels.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/balanced_4081_augmented/bcc_labels.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/balanced_4081_augmented/bcc_labels.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/balanced_4081_augmented/bkl_labels.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/balanced_4081_augmented/bkl_labels.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/balanced_4081_augmented/df_labels.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/balanced_4081_augmented/df_labels.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/balanced_4081_augmented/mel_labels.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/balanced_4081_augmented/mel_labels.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/balanced_4081_augmented/nv_labels.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/balanced_4081_augmented/nv_labels.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/balanced_4081_augmented/vasc_labels.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/balanced_4081_augmented/vasc_labels.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/normalize_npy.py" beforeDir="false" afterPath="$PROJECT_DIR$/data/normalize_npy.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/cnn_base_infrastructure.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/lad.py" beforeDir="false" afterPath="$PROJECT_DIR$/data/specific_augmented.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/main_experiment.py" beforeDir="false" afterPath="$PROJECT_DIR$/model/main_experiment.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -60,6 +61,7 @@
     &quot;Python.augmentierung.executor&quot;: &quot;Run&quot;,
     &quot;Python.main_experiment.executor&quot;: &quot;Run&quot;,
     &quot;Python.normalize_npy.executor&quot;: &quot;Run&quot;,
+    &quot;Python.specific_augmented.executor&quot;: &quot;Run&quot;,
     &quot;Python.testMapping.executor&quot;: &quot;Run&quot;,
     &quot;Python.testing_anzahl.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
@@ -132,8 +134,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Python.testing_anzahl" />
         <item itemvalue="Python.main_experiment" />
+        <item itemvalue="Python.testing_anzahl" />
       </list>
     </recent_temporary>
   </component>
@@ -160,6 +162,12 @@
       <workItem from="1743422474186" duration="1284000" />
       <workItem from="1743425103272" duration="652000" />
       <workItem from="1743426925572" duration="2370000" />
+      <workItem from="1743473669178" duration="2068000" />
+      <workItem from="1743531685561" duration="342000" />
+      <workItem from="1743572131513" duration="4862000" />
+      <workItem from="1743577211445" duration="4106000" />
+      <workItem from="1743612595125" duration="9246000" />
+      <workItem from="1743659048775" duration="880000" />
     </task>
     <servers />
   </component>
@@ -167,10 +175,11 @@
     <option name="version" value="3" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/skin_cancer_ai$augmentierung.coverage" NAME="augmentierung Coverage Results" MODIFIED="1743334834936" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/data" />
     <SUITE FILE_PATH="coverage/skin_cancer_ai$testMapping.coverage" NAME="testMapping Coverage Results" MODIFIED="1743406133863" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/data" />
-    <SUITE FILE_PATH="coverage/skin_cancer_ai$normalize_npy.coverage" NAME="normalize_npy Coverage Results" MODIFIED="1743363068387" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/data" />
-    <SUITE FILE_PATH="coverage/skin_cancer_ai$main_experiment.coverage" NAME="main_experiment Coverage Results" MODIFIED="1743395431070" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/model" />
+    <SUITE FILE_PATH="coverage/skin_cancer_ai$augmentierung.coverage" NAME="augmentierung Coverage Results" MODIFIED="1743617152798" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/data" />
+    <SUITE FILE_PATH="coverage/skin_cancer_ai$main_experiment.coverage" NAME="main_experiment Coverage Results" MODIFIED="1743613574247" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/model" />
+    <SUITE FILE_PATH="coverage/skin_cancer_ai$normalize_npy.coverage" NAME="normalize_npy Coverage Results" MODIFIED="1743618130321" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/data" />
     <SUITE FILE_PATH="coverage/skin_cancer_ai$testing_anzahl.coverage" NAME="testing_anzahl Coverage Results" MODIFIED="1743406056378" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/data" />
+    <SUITE FILE_PATH="coverage/skin_cancer_ai$specific_augmented.coverage" NAME="specific_augmented Coverage Results" MODIFIED="1743615142923" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/data" />
   </component>
 </project>
