@@ -1,0 +1,422 @@
+{
+    "name": "leaky_relu_l2_1e5_batchnorm",
+    "description": "LeakyReLU mit BatchNormalization und fester L2-Regularisierung (1e-5)",
+    "architecture": {
+        "layers": [
+            {
+                "name": "conv2d",
+                "type": "Conv2D",
+                "input_shape": "(None, 224, 224, 3)",
+                "output_shape": "(None, 224, 224, 32)",
+                "filters": 32,
+                "kernel_size": [
+                    3,
+                    3
+                ],
+                "strides": [
+                    1,
+                    1
+                ],
+                "padding": "same",
+                "activation": "<function linear at 0x7f029cf707c0>"
+            },
+            {
+                "name": "batch_normalization",
+                "type": "BatchNormalization",
+                "input_shape": "(None, 224, 224, 32)",
+                "output_shape": "(None, 224, 224, 32)",
+                "axis": -1,
+                "momentum": 0.99
+            },
+            {
+                "name": "leaky_re_lu",
+                "type": "LeakyReLU",
+                "input_shape": "(None, 224, 224, 32)",
+                "output_shape": "(None, 224, 224, 32)"
+            },
+            {
+                "name": "conv2d_1",
+                "type": "Conv2D",
+                "input_shape": "(None, 224, 224, 32)",
+                "output_shape": "(None, 224, 224, 32)",
+                "filters": 32,
+                "kernel_size": [
+                    3,
+                    3
+                ],
+                "strides": [
+                    1,
+                    1
+                ],
+                "padding": "same",
+                "activation": "<function linear at 0x7f029cf707c0>"
+            },
+            {
+                "name": "batch_normalization_1",
+                "type": "BatchNormalization",
+                "input_shape": "(None, 224, 224, 32)",
+                "output_shape": "(None, 224, 224, 32)",
+                "axis": -1,
+                "momentum": 0.99
+            },
+            {
+                "name": "leaky_re_lu_1",
+                "type": "LeakyReLU",
+                "input_shape": "(None, 224, 224, 32)",
+                "output_shape": "(None, 224, 224, 32)"
+            },
+            {
+                "name": "max_pooling2d",
+                "type": "MaxPooling2D",
+                "input_shape": "(None, 224, 224, 32)",
+                "output_shape": "(None, 112, 112, 32)"
+            },
+            {
+                "name": "dropout",
+                "type": "Dropout",
+                "input_shape": "(None, 112, 112, 32)",
+                "output_shape": "(None, 112, 112, 32)",
+                "rate": 0.3
+            },
+            {
+                "name": "conv2d_2",
+                "type": "Conv2D",
+                "input_shape": "(None, 112, 112, 32)",
+                "output_shape": "(None, 112, 112, 64)",
+                "filters": 64,
+                "kernel_size": [
+                    3,
+                    3
+                ],
+                "strides": [
+                    1,
+                    1
+                ],
+                "padding": "same",
+                "activation": "<function linear at 0x7f029cf707c0>"
+            },
+            {
+                "name": "batch_normalization_2",
+                "type": "BatchNormalization",
+                "input_shape": "(None, 112, 112, 64)",
+                "output_shape": "(None, 112, 112, 64)",
+                "axis": -1,
+                "momentum": 0.99
+            },
+            {
+                "name": "leaky_re_lu_2",
+                "type": "LeakyReLU",
+                "input_shape": "(None, 112, 112, 64)",
+                "output_shape": "(None, 112, 112, 64)"
+            },
+            {
+                "name": "conv2d_3",
+                "type": "Conv2D",
+                "input_shape": "(None, 112, 112, 64)",
+                "output_shape": "(None, 112, 112, 64)",
+                "filters": 64,
+                "kernel_size": [
+                    3,
+                    3
+                ],
+                "strides": [
+                    1,
+                    1
+                ],
+                "padding": "same",
+                "activation": "<function linear at 0x7f029cf707c0>"
+            },
+            {
+                "name": "batch_normalization_3",
+                "type": "BatchNormalization",
+                "input_shape": "(None, 112, 112, 64)",
+                "output_shape": "(None, 112, 112, 64)",
+                "axis": -1,
+                "momentum": 0.99
+            },
+            {
+                "name": "leaky_re_lu_3",
+                "type": "LeakyReLU",
+                "input_shape": "(None, 112, 112, 64)",
+                "output_shape": "(None, 112, 112, 64)"
+            },
+            {
+                "name": "max_pooling2d_1",
+                "type": "MaxPooling2D",
+                "input_shape": "(None, 112, 112, 64)",
+                "output_shape": "(None, 56, 56, 64)"
+            },
+            {
+                "name": "dropout_1",
+                "type": "Dropout",
+                "input_shape": "(None, 56, 56, 64)",
+                "output_shape": "(None, 56, 56, 64)",
+                "rate": 0.3
+            },
+            {
+                "name": "conv2d_4",
+                "type": "Conv2D",
+                "input_shape": "(None, 56, 56, 64)",
+                "output_shape": "(None, 56, 56, 128)",
+                "filters": 128,
+                "kernel_size": [
+                    3,
+                    3
+                ],
+                "strides": [
+                    1,
+                    1
+                ],
+                "padding": "same",
+                "activation": "<function linear at 0x7f029cf707c0>"
+            },
+            {
+                "name": "batch_normalization_4",
+                "type": "BatchNormalization",
+                "input_shape": "(None, 56, 56, 128)",
+                "output_shape": "(None, 56, 56, 128)",
+                "axis": -1,
+                "momentum": 0.99
+            },
+            {
+                "name": "leaky_re_lu_4",
+                "type": "LeakyReLU",
+                "input_shape": "(None, 56, 56, 128)",
+                "output_shape": "(None, 56, 56, 128)"
+            },
+            {
+                "name": "max_pooling2d_2",
+                "type": "MaxPooling2D",
+                "input_shape": "(None, 56, 56, 128)",
+                "output_shape": "(None, 28, 28, 128)"
+            },
+            {
+                "name": "dropout_2",
+                "type": "Dropout",
+                "input_shape": "(None, 28, 28, 128)",
+                "output_shape": "(None, 28, 28, 128)",
+                "rate": 0.3
+            },
+            {
+                "name": "flatten",
+                "type": "Flatten",
+                "input_shape": "(None, 28, 28, 128)",
+                "output_shape": "(None, 100352)"
+            },
+            {
+                "name": "dense",
+                "type": "Dense",
+                "input_shape": "(None, 100352)",
+                "output_shape": "(None, 256)",
+                "units": 256,
+                "activation": "<function linear at 0x7f029cf707c0>"
+            },
+            {
+                "name": "batch_normalization_5",
+                "type": "BatchNormalization",
+                "input_shape": "(None, 256)",
+                "output_shape": "(None, 256)",
+                "axis": -1,
+                "momentum": 0.99
+            },
+            {
+                "name": "leaky_re_lu_5",
+                "type": "LeakyReLU",
+                "input_shape": "(None, 256)",
+                "output_shape": "(None, 256)"
+            },
+            {
+                "name": "dropout_3",
+                "type": "Dropout",
+                "input_shape": "(None, 256)",
+                "output_shape": "(None, 256)",
+                "rate": 0.6
+            },
+            {
+                "name": "dense_1",
+                "type": "Dense",
+                "input_shape": "(None, 256)",
+                "output_shape": "(None, 7)",
+                "units": 7,
+                "activation": "<function softmax at 0x7f029cf679c0>"
+            }
+        ]
+    },
+    "parameters": {
+        "total": 25833895,
+        "trainable": 25832743,
+        "non_trainable": 1152
+    },
+    "training": {
+        "epochs_trained": 8,
+        "final_train_accuracy": 0.8158071041107178,
+        "final_val_accuracy": 0.7173202633857727,
+        "best_val_accuracy": 0.724323034286499,
+        "best_epoch": 6
+    },
+    "test": {
+        "accuracy": 0.7234141826629639,
+        "loss": 1.007698893547058
+    },
+    "performance": {
+        "training_time_sec": 2185.6145684719086,
+        "training_time_min": 36.42690947453181,
+        "time_per_epoch": 273.20182105898857
+    },
+    "class_metrics": {
+        "classes": [
+            "akiec",
+            "bcc",
+            "bkl",
+            "df",
+            "mel",
+            "nv",
+            "vasc"
+        ],
+        "precision": [
+            0.7816326530612245,
+            0.7454545454545455,
+            0.53315649867374,
+            0.7718579234972678,
+            0.6686626746506986,
+            0.6549707602339181,
+            0.9688041594454073
+        ],
+        "recall": [
+            0.6247960848287113,
+            0.6688417618270799,
+            0.6568627450980392,
+            0.9216965742251223,
+            0.5473856209150327,
+            0.7320261437908496,
+            0.9119086460032626
+        ],
+        "f1": [
+            0.6944696282864914,
+            0.705073086844368,
+            0.5885797950219619,
+            0.8401486988847584,
+            0.6019766397124887,
+            0.691358024691358,
+            0.9394957983193277
+        ],
+        "support": [
+            613,
+            613,
+            612,
+            613,
+            612,
+            612,
+            613
+        ],
+        "detailed_report": {
+            "akiec": {
+                "precision": 0.7816326530612245,
+                "recall": 0.6247960848287113,
+                "f1-score": 0.6944696282864914,
+                "support": 613.0
+            },
+            "bcc": {
+                "precision": 0.7454545454545455,
+                "recall": 0.6688417618270799,
+                "f1-score": 0.705073086844368,
+                "support": 613.0
+            },
+            "bkl": {
+                "precision": 0.53315649867374,
+                "recall": 0.6568627450980392,
+                "f1-score": 0.5885797950219619,
+                "support": 612.0
+            },
+            "df": {
+                "precision": 0.7718579234972678,
+                "recall": 0.9216965742251223,
+                "f1-score": 0.8401486988847584,
+                "support": 613.0
+            },
+            "mel": {
+                "precision": 0.6686626746506986,
+                "recall": 0.5473856209150327,
+                "f1-score": 0.6019766397124887,
+                "support": 612.0
+            },
+            "nv": {
+                "precision": 0.6549707602339181,
+                "recall": 0.7320261437908496,
+                "f1-score": 0.691358024691358,
+                "support": 612.0
+            },
+            "vasc": {
+                "precision": 0.9688041594454073,
+                "recall": 0.9119086460032626,
+                "f1-score": 0.9394957983193277,
+                "support": 613.0
+            },
+            "accuracy": 0.7234141791044776,
+            "macro avg": {
+                "precision": 0.7320770307166861,
+                "recall": 0.7233596538125855,
+                "f1-score": 0.7230145245372507,
+                "support": 4288.0
+            },
+            "weighted avg": {
+                "precision": 0.7321561914346413,
+                "recall": 0.7234141791044776,
+                "f1-score": 0.7230814856179844,
+                "support": 4288.0
+            }
+        }
+    },
+    "history": {
+        "accuracy": [
+            0.46148693561553955,
+            0.5655726790428162,
+            0.6131279468536377,
+            0.6524224281311035,
+            0.6972538232803345,
+            0.7270373106002808,
+            0.7550792694091797,
+            0.8158071041107178
+        ],
+        "loss": [
+            1.4944958686828613,
+            1.1960151195526123,
+            1.0940672159194946,
+            1.0327268838882446,
+            0.9822325110435486,
+            0.9668583869934082,
+            0.9479589462280273,
+            0.8194582462310791
+        ],
+        "val_accuracy": [
+            0.4138655364513397,
+            0.49743229150772095,
+            0.3176937401294708,
+            0.686274528503418,
+            0.7147525548934937,
+            0.724323034286499,
+            0.5992063283920288,
+            0.7173202633857727
+        ],
+        "val_loss": [
+            1.5983339548110962,
+            1.3570072650909424,
+            2.7591440677642822,
+            0.9761977791786194,
+            0.9677333235740662,
+            0.996401846408844,
+            1.4775183200836182,
+            1.1154497861862183
+        ],
+        "learning_rate": [
+            0.0010000000474974513,
+            0.0010000000474974513,
+            0.0010000000474974513,
+            0.0010000000474974513,
+            0.0010000000474974513,
+            0.0010000000474974513,
+            0.0010000000474974513,
+            0.0005000000237487257
+        ]
+    }
+}

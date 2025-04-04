@@ -316,17 +316,413 @@ def create_leaky_relu_model_dropout_batchnormalization(input_shape, num_classes)
 
     return model
 
+def create_leaky_relu_model_l2_batchnorm(input_shape, num_classes):
+    """CNN mit LeakyReLU, Dropout, BatchNormalization und fester L2-Regularisierung (1e-4)."""
+    l2_reg = tf.keras.regularizers.l2(1e-4)  # Feste L2-Regularisierung
+
+    model = models.Sequential([
+        # Block 1
+        layers.Conv2D(32, (3, 3), padding='same', kernel_regularizer=l2_reg, input_shape=input_shape),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.Conv2D(32, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),
+
+        # Block 2
+        layers.Conv2D(64, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.Conv2D(64, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),
+
+        # Block 3
+        layers.Conv2D(128, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),
+
+        # Fully Connected
+        layers.Flatten(),
+        layers.Dense(256, kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+        layers.Dropout(0.6),
+
+        layers.Dense(num_classes, activation='softmax')  # Keine Regularisierung nötig hier
+    ])
+
+    model.compile(
+        optimizer='adam',
+        loss='categorical_crossentropy',
+        metrics=['accuracy'],
+        jit_compile=True
+    )
+
+    return model
+
+
+
+def create_leaky_relu_model_l2_3_batchnorm(input_shape, num_classes):
+    """CNN mit LeakyReLU, Dropout, BatchNormalization und fester L2-Regularisierung (1e-3)."""
+    l2_reg = tf.keras.regularizers.l2(1e-3)  # Feste L2-Regularisierung
+
+    model = models.Sequential([
+        # Block 1
+        layers.Conv2D(32, (3, 3), padding='same', kernel_regularizer=l2_reg, input_shape=input_shape),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.Conv2D(32, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),
+
+        # Block 2
+        layers.Conv2D(64, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.Conv2D(64, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),
+
+        # Block 3
+        layers.Conv2D(128, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),
+
+        # Fully Connected
+        layers.Flatten(),
+        layers.Dense(256, kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+        layers.Dropout(0.6),
+
+        layers.Dense(num_classes, activation='softmax')  # Keine Regularisierung nötig hier
+    ])
+
+    model.compile(
+        optimizer='adam',
+        loss='categorical_crossentropy',
+        metrics=['accuracy'],
+        jit_compile=True
+    )
+
+    return model
+
+
+def create_leaky_relu_model_l2_5_batchnorm(input_shape, num_classes):
+    """CNN mit LeakyReLU, Dropout, BatchNormalization und fester L2-Regularisierung (1e-5)."""
+    l2_reg = tf.keras.regularizers.l2(1e-5)  # Feste L2-Regularisierung
+
+    model = models.Sequential([
+        # Block 1
+        layers.Conv2D(32, (3, 3), padding='same', kernel_regularizer=l2_reg, input_shape=input_shape),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.Conv2D(32, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),
+
+        # Block 2
+        layers.Conv2D(64, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.Conv2D(64, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),
+
+        # Block 3
+        layers.Conv2D(128, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.3),
+
+        # Fully Connected
+        layers.Flatten(),
+        layers.Dense(256, kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+        layers.Dropout(0.6),
+
+        layers.Dense(num_classes, activation='softmax')  # Keine Regularisierung nötig hier
+    ])
+
+    model.compile(
+        optimizer='adam',
+        loss='categorical_crossentropy',
+        metrics=['accuracy'],
+        jit_compile=True
+    )
+
+    return model
+
+def create_leaky_relu_model_l2_batchnorm_D4_D6(input_shape, num_classes):
+    """CNN mit LeakyReLU, BatchNormalization, L2-Regularisierung (1e-4) und Dropout 0.4 (Conv), 0.6 (Dense)."""
+    l2_reg = tf.keras.regularizers.l2(1e-4)
+
+    model = models.Sequential([
+        # Block 1
+        layers.Conv2D(32, (3, 3), padding='same', kernel_regularizer=l2_reg, input_shape=input_shape),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.Conv2D(32, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.4),  # angehoben
+
+        # Block 2
+        layers.Conv2D(64, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.Conv2D(64, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.4),  # angehoben
+
+        # Block 3
+        layers.Conv2D(128, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.4),  # angehoben
+
+        # Fully Connected
+        layers.Flatten(),
+        layers.Dense(256, kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+        layers.Dropout(0.6),  # bleibt
+
+        layers.Dense(num_classes, activation='softmax')
+    ])
+
+    model.compile(
+        optimizer='adam',
+        loss='categorical_crossentropy',
+        metrics=['accuracy'],
+        jit_compile=True
+    )
+
+    return model
+
+def create_leaky_relu_model_l2_batchnorm_D35_D6(input_shape, num_classes):
+    """CNN mit LeakyReLU, BatchNormalization, L2-Regularisierung (1e-4) und Dropout 0.35 (Conv), 0.6 (Dense)."""
+    l2_reg = tf.keras.regularizers.l2(1e-4)
+
+    model = models.Sequential([
+        # Block 1
+        layers.Conv2D(32, (3, 3), padding='same', kernel_regularizer=l2_reg, input_shape=input_shape),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.Conv2D(32, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.35),  # leicht gesenkt
+
+        # Block 2
+        layers.Conv2D(64, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.Conv2D(64, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.35),
+
+        # Block 3
+        layers.Conv2D(128, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.35),
+
+        # Fully Connected
+        layers.Flatten(),
+        layers.Dense(256, kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+        layers.Dropout(0.6),  # bleibt
+
+        layers.Dense(num_classes, activation='softmax')
+    ])
+
+    model.compile(
+        optimizer='adam',
+        loss='categorical_crossentropy',
+        metrics=['accuracy'],
+        jit_compile=True
+    )
+
+    return model
+
+
+def create_leaky_relu_model_l2_batchnorm_D35_D6_Drop065(input_shape, num_classes):
+    """CNN mit LeakyReLU, BatchNormalization, L2-Regularisierung (1e-4), Dropout 0.35 (Conv), 0.65 (Dense)."""
+    l2_reg = tf.keras.regularizers.l2(1e-4)
+
+    model = models.Sequential([
+        # Block 1
+        layers.Conv2D(32, (3, 3), padding='same', kernel_regularizer=l2_reg, input_shape=input_shape),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.Conv2D(32, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.35),
+
+        # Block 2
+        layers.Conv2D(64, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.Conv2D(64, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.35),
+
+        # Block 3
+        layers.Conv2D(128, (3, 3), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.35),
+
+        # Fully Connected
+        layers.Flatten(),
+        layers.Dense(256, kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+        layers.Dropout(0.65),  # angepasst von 0.6 auf 0.65
+
+        layers.Dense(num_classes, activation='softmax')
+    ])
+
+    model.compile(
+        optimizer='adam',
+        loss='categorical_crossentropy',
+        metrics=['accuracy'],
+        jit_compile=True
+    )
+
+    return model
+
+def create_leaky_relu_model_l2_batchnorm_D4_D6_K5(input_shape, num_classes):
+    """CNN mit LeakyReLU, BatchNormalization, L2-Regularisierung (1e-4) und Dropout 0.4 (Conv), 0.6 (Dense), 5x5-Kerneln."""
+    l2_reg = tf.keras.regularizers.l2(1e-4)
+
+    model = models.Sequential([
+        # Block 1
+        layers.Conv2D(32, (5, 5), padding='same', kernel_regularizer=l2_reg, input_shape=input_shape),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.Conv2D(32, (5, 5), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.4),
+
+        # Block 2
+        layers.Conv2D(64, (5, 5), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.Conv2D(64, (5, 5), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.4),
+
+        # Block 3
+        layers.Conv2D(128, (5, 5), padding='same', kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+
+        layers.MaxPooling2D((2, 2)),
+        layers.Dropout(0.4),
+
+        # Fully Connected
+        layers.Flatten(),
+        layers.Dense(256, kernel_regularizer=l2_reg),
+        layers.BatchNormalization(),
+        layers.LeakyReLU(alpha=0.1),
+        layers.Dropout(0.6),
+
+        layers.Dense(num_classes, activation='softmax')
+    ])
+
+    model.compile(
+        optimizer='adam',
+        loss='categorical_crossentropy',
+        metrics=['accuracy'],
+        jit_compile=True
+    )
+
+    return model
+
 # Modelldictionary - Füge weitere Modelle nach Bedarf hinzu
 MODEL_DICT = {
-    "leaky_010_batchNormalization": {
-        "name": "leaky_relu_010_D3_D7_batchNormalization",
-        "description": "LeakyReLU mit alpha = 0.1 und Dropout 0.3 vor Conv-Layern sowie 0.6 vor Dense-Layer plus BatchNormalization.plus BatchNormalization.",
-        "create_fn": create_leaky_relu_model_dropout_batchnormalization
+     "create_leaky_relu_model_l2_batchnorm_D4_D6_K5": {
+        "name": "create_leaky_relu_model_l2_batchnorm_D4_D6_K5",
+        "description": "LeakyReLU mit BatchNormalization, L2=1e-4, Dropout 0.4/0.6, 5x5-Kernel statt 3x3",
+        "create_fn": create_leaky_relu_model_l2_batchnorm_D4_D6_K5
     },
-    "leaky_015": {
-        "name": "leaky_relu_015",
-        "description": "LeakyReLU mit alpha = 0.15 und dropout 0.3 vor conv und 0.6 vor dense",
-        "create_fn": create_leaky_relu_model_015
+    "leaky_l2_3_bn": {
+        "name": "create_leaky_relu_model_l2_batchnorm_D4_D6 ",
+        "description": "LeakyReLU mit BatchNormalization und fester L2-Regularisierung (1e-3)",
+        "create_fn": create_leaky_relu_model_l2_batchnorm_D4_D6
     }
 }
 
@@ -406,7 +802,7 @@ def train_model(model_key):
         ),
         tf.keras.callbacks.EarlyStopping(
             monitor='val_loss',
-            patience=3,
+            patience=4,
             restore_best_weights=True
         ),
         tf.keras.callbacks.ReduceLROnPlateau(

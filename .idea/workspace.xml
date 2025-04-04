@@ -5,20 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ee334855-540b-4d39-9378-e2d7ed6cc877" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/model/evaluate_model.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Notizen.md" beforeDir="false" afterPath="$PROJECT_DIR$/Notizen.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/augmentierung.py" beforeDir="false" afterPath="$PROJECT_DIR$/data/augmentierung.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/balanced_4081_augmented/akiec_labels.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/balanced_4081_augmented/akiec_labels.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/balanced_4081_augmented/bcc_labels.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/balanced_4081_augmented/bcc_labels.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/balanced_4081_augmented/bkl_labels.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/balanced_4081_augmented/bkl_labels.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/balanced_4081_augmented/df_labels.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/balanced_4081_augmented/df_labels.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/balanced_4081_augmented/mel_labels.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/balanced_4081_augmented/mel_labels.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/balanced_4081_augmented/nv_labels.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/balanced_4081_augmented/nv_labels.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/balanced_4081_augmented/vasc_labels.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/balanced_4081_augmented/vasc_labels.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/normalize_npy.py" beforeDir="false" afterPath="$PROJECT_DIR$/data/normalize_npy.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/model/cnn_base_infrastructure.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/model/lad.py" beforeDir="false" afterPath="$PROJECT_DIR$/data/specific_augmented.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/model/main_experiment.py" beforeDir="false" afterPath="$PROJECT_DIR$/model/main_experiment.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -167,7 +154,11 @@
       <workItem from="1743572131513" duration="4862000" />
       <workItem from="1743577211445" duration="4106000" />
       <workItem from="1743612595125" duration="9246000" />
-      <workItem from="1743659048775" duration="880000" />
+      <workItem from="1743659048775" duration="1188000" />
+      <workItem from="1743664169509" duration="4231000" />
+      <workItem from="1743680414957" duration="6286000" />
+      <workItem from="1743757072510" duration="1374000" />
+      <workItem from="1743785463699" duration="2032000" />
     </task>
     <servers />
   </component>
