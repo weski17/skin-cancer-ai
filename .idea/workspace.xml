@@ -6,6 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="ee334855-540b-4d39-9378-e2d7ed6cc877" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Notizen.md" beforeDir="false" afterPath="$PROJECT_DIR$/Notizen.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/model/main_experiment.py" beforeDir="false" afterPath="$PROJECT_DIR$/model/main_experiment.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -158,7 +159,13 @@
       <workItem from="1743664169509" duration="4231000" />
       <workItem from="1743680414957" duration="6286000" />
       <workItem from="1743757072510" duration="1374000" />
-      <workItem from="1743785463699" duration="2032000" />
+      <workItem from="1743785463699" duration="2770000" />
+      <workItem from="1743788854711" duration="243000" />
+      <workItem from="1743789144176" duration="248000" />
+      <workItem from="1743791153017" duration="2572000" />
+      <workItem from="1743800765306" duration="801000" />
+      <workItem from="1743842132424" duration="859000" />
+      <workItem from="1743850874239" duration="762000" />
     </task>
     <servers />
   </component>

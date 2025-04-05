@@ -25,6 +25,4 @@
 | **vasc**  | Vaskuläre Läsion                         |
 | **df**    | Dermatofibrom                            |                
 
-
-EfficientNet
-ResNet50 
+ EfficientNet-B3 oder B4
