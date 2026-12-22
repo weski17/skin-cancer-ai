@@ -1,4 +1,28 @@
-# Ignore all .jpg and .npy files
+# --- Daten und Modelle (nie committen) ---
 *.jpg
+*.jpeg
 *.npy
 *.h5
+*.keras
+
+# --- lokale Ausgaben ---
+runs/
+*.log
+data/model_data/train/
+data/model_data/validate/
+data/model_data/test/
+data/model_data/npy_files/*.png
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+.DS_Store
