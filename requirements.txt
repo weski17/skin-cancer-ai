@@ -1,0 +1,10 @@
+# Direkte Abhängigkeiten. Die Versionen der ursprünglichen Trainingsumgebung sind nicht
+# dokumentiert, deshalb ungepinnt.
+tensorflow
+numpy
+pandas
+scikit-learn
+opencv-python
+albumentations
+matplotlib
+seaborn
