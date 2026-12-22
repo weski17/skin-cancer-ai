@@ -1,4 +1,5 @@
-"""Skin lesion classification on HAM10000 with CNNs (student project, Hochschule Bielefeld).
+"""Skin lesion classification on HAM10000 with CNNs (student project,
+Bielefeld University of Applied Sciences and Arts).
 
 Research and teaching code, **not a medical device** and not suitable for diagnosis.
 

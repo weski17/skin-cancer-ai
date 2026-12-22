@@ -6,7 +6,7 @@
 
 **Hand-built CNNs for seven types of skin lesions, without pretraining**
 
-Student project · Hochschule Bielefeld
+Student project · Bielefeld University of Applied Sciences and Arts (HSBI)
 
 [![CI](https://github.com/weski17/skin-cancer-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/weski17/skin-cancer-ai/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
@@ -119,7 +119,7 @@ Test split with 4,288 images, one run each:
   &nbsp;
   <img src="results/experiments/create_leaky_relu_model_l2_batchnorm_D35_D6_v2/viz/confusion_matrix.png" alt="Confusion matrix of the run with 6 conv layers on the test split" width="39%">
 </p>
-<p align="center"><sub>Run with 6 conv layers. Left: training history. Right: confusion matrix (German axis labels: true vs. predicted class). Validation and test data are affected by the leakage.</sub></p>
+<p align="center"><sub>Run with 6 conv layers. Left: training history. Right: confusion matrix (axes: true vs. predicted class). Validation and test data are affected by the leakage.</sub></p>
 
 All 15 runs: [summary](results/summary.md) · [Experiments](docs/EXPERIMENTS.md) ·
 [Evaluation](docs/EVALUATION.md) · [Leakage report](results/leakage.md).
@@ -210,7 +210,7 @@ add explainability (Grad-CAM).
 
 <table align="center">
   <tr>
-    <td align="center"><a href="https://github.com/weski17"><img src="https://github.com/weski17.png" width="90" alt=""><br><b>Wael Eskeif</b></a><br><sub>Hochschule Bielefeld</sub></td>
+    <td align="center"><a href="https://github.com/weski17"><img src="https://github.com/weski17.png" width="90" alt=""><br><b>Wael Eskeif</b></a><br><sub>HSBI</sub></td>
   </tr>
 </table>
 
@@ -268,5 +268,5 @@ Tschandl, Rosendahl and Kittler for **HAM10000**, and the projects behind **Tens
 **seaborn**.
 
 <div align="center">
-<sub>Hochschule Bielefeld · Student project · Not a medical device</sub>
+<sub>Bielefeld University of Applied Sciences and Arts · Student project · Not a medical device</sub>
 </div>

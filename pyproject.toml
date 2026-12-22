@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "skin-cancer-ai"
 version = "0.1.0"
-description = "CNNs for dermatoscopic skin lesion classification on HAM10000 (student project, Hochschule Bielefeld). Not a medical device."
+description = "CNNs for dermatoscopic skin lesion classification on HAM10000 (student project, Bielefeld University of Applied Sciences and Arts). Not a medical device."
 readme = "README.md"
 requires-python = ">=3.9"
 authors = [{ name = "Wael Eskeif" }]
