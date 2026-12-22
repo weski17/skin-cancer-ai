@@ -8,6 +8,8 @@
 # --- local outputs ---
 runs/
 *.log
+# fonts for the figures (not distributed with the repository)
+fonts/
 data/model_data/train/
 data/model_data/validate/
 data/model_data/test/
