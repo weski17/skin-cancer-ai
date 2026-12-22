@@ -1,3 +1,24 @@
+"""Teilt den balancierten Datensatz in Train/Val/Test und speichert ``.npy``-Dateien.
+
+Eingabe:  ``data/balanced_4081_augmented/`` (aus ``augment_dataset.py``).
+Ausgabe:  ``data/model_data/{train,validate,test}/`` (Kopien der Bilder) und
+          ``data/model_data/npy_files/{train,val,test}{X,Y}.npy`` sowie die Klassenzuordnung.
+
+Die Aufteilung ist geseedet (``42 + Klassenindex``) und je Klasse fest:
+
+====================  =====  ===  ====
+Klassen               Train  Val  Test
+====================  =====  ===  ====
+mel, nv, bkl           3657  612   612
+akiec, bcc, df, vasc   2856  612   613
+====================  =====  ===  ====
+
+Achtung: Aufgeteilt wird nach Dateiname, nicht nach Ursprungsbild oder Läsion. Die Folgen
+beschreibt ``docs/EVALUATION.md``, nachrechnen lässt es sich mit ``check_leakage.py``.
+
+Aufruf: ``python scripts/prepare_npy.py``
+"""
+
 import os
 import numpy as np
 import pandas as pd
@@ -9,6 +30,9 @@ import logging
 from pathlib import Path
 import shutil
 
+import _bootstrap  # noqa: F401
+from skin_cancer.paths import DATA_DIR as _DATA_ROOT
+
 # Logger einrichten
 logging.basicConfig(
     level=logging.INFO,
@@ -17,7 +41,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # Konfiguration
-BASE_DATA_DIR = r"C:\Users\Wael\Desktop\Projekts\skin-cancer-ai\data"
+BASE_DATA_DIR = str(_DATA_ROOT)
 INPUT_DIR = os.path.join(BASE_DATA_DIR, "balanced_4081_augmented")
 OUTPUT_DIR = os.path.join(BASE_DATA_DIR, "model_data")
 NPY_DIR = os.path.join(OUTPUT_DIR, "npy_files")
