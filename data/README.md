@@ -12,3 +12,4 @@
 The metadata comes from **HAM10000** (Tschandl, Rosendahl & Kittler, Sci. Data 5, 180161, 2018,
 [doi:10.7910/DVN/DBW86T](https://doi.org/10.7910/DVN/DBW86T)) and is licensed under
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+The MIT licence of the code (see [`LICENSE`](../LICENSE)) does not apply to this data.
