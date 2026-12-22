@@ -1,0 +1,15 @@
+{
+  "classes": ["akiec", "bcc", "bkl", "df", "mel", "nv", "vasc"],
+  "rows": "true class",
+  "columns": "predicted class",
+  "source": "Printed cell values of viz/confusion_matrix.png as saved by the training run; model_results.json did not store the counts. Row sums, recall and precision equal class_metrics, and drawing these counts with the previous plotting code reproduced that PNG pixel for pixel.",
+  "counts": [
+    [516, 21, 39, 14, 19, 4, 0],
+    [31, 511, 31, 14, 13, 6, 7],
+    [28, 20, 453, 8, 56, 46, 1],
+    [5, 5, 0, 602, 0, 1, 0],
+    [13, 9, 88, 9, 444, 46, 3],
+    [7, 9, 41, 3, 47, 504, 1],
+    [3, 2, 0, 1, 1, 1, 605]
+  ]
+}
