@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="Skin Cancer AI: CNNs for dermatoscopic images of skin lesions. Student project, not a medical device." width="100%">
+<img src="docs/assets/banner.png" alt="Skin Cancer AI: CNNs for dermatoscopic images of skin lesions. Student project, not a medical device." width="100%">
 
 # 🔬 Skin Cancer AI
 
