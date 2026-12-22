@@ -160,6 +160,20 @@ The code does not include the resizing step. Details and known issues:
 
 ---
 
+## 🐳 Docker
+
+The image holds the Python environment and the code, but **not** the HAM10000 images. It is published with each version
+from v1.1.0 on. Not a medical device.
+
+```bash
+docker run --rm ghcr.io/weski17/skin-cancer-ai:latest python scripts/check_leakage.py
+docker run --rm -v "$PWD/data:/app/data" -v "$PWD/runs:/app/runs" ghcr.io/weski17/skin-cancer-ai:latest python scripts/train.py
+```
+
+Training needs the images prepared as in the quickstart. The image uses the CPU and the current TensorFlow release.
+
+---
+
 ## 📁 Structure
 
 ```
