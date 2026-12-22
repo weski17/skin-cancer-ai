@@ -1,15 +1,15 @@
 # archive/
 
-Frühere Stände, aufbewahrt statt gelöscht. Nicht gepflegt; die Skripte enthalten teils noch die
-ursprünglichen absoluten Pfade.
+Earlier versions, kept instead of deleted. Not maintained; some of the scripts still contain the
+original absolute paths.
 
-| Datei | Was es war |
+| File | What it was |
 |:--|:--|
-| `README_original.md` | erste README (teils veraltet, Ergebnisse als Platzhalter) |
-| `Notizen.md` | Planung der Architekturvergleiche |
-| `train_skin_cancer_cnn.py` | erstes Trainingsskript, ohne gespeicherte Ergebnisse |
-| `variant_models.py` | 16 Architektur-Entwürfe, ohne gespeicherte Ergebnisse |
-| `evaluate_model.py` | TensorBoard-Probelauf mit Zufallsdaten. **Vorsicht:** löscht seinen Ausgabeordner beim Start |
-| `docker_setup/` | Docker-Versuch mit einem Dummy-Modell |
-| `reports/MS1/` | Abbildungen zum ersten Meilenstein (Datensatz Version 1; die Split-Zahlen weichen um wenige Bilder vom Code ab) |
-| `shillScriptWSL.txt` | Merkzettel zum Start unter WSL |
+| `README_original.md` | first README (partly outdated, results as placeholders) |
+| `notes.md` | planning of the architecture comparisons |
+| `train_skin_cancer_cnn.py` | first training script, without saved results |
+| `variant_models.py` | 16 architecture drafts, without saved results |
+| `evaluate_model.py` | TensorBoard trial run with random data. **Caution:** deletes its output folder on start |
+| `docker_setup/` | Docker experiment with a dummy model |
+| `reports/MS1/` | figures for the first milestone (dataset version 1; the split numbers differ from the code by a few images; labels inside the images are in German) |
+| `wsl_commands.txt` | note on how to start under WSL |

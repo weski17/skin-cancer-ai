@@ -1,4 +1,4 @@
-"""Macht ``src/`` importierbar, ohne dass das Paket installiert sein muss."""
+"""Makes ``src/`` importable without the package having to be installed."""
 
 import sys
 from pathlib import Path

@@ -1,5 +1,5 @@
-# Direkte Abhängigkeiten. Die Versionen der ursprünglichen Trainingsumgebung sind nicht
-# dokumentiert, deshalb ungepinnt.
+# Direct dependencies. The versions of the original training environment are not
+# documented, so they are unpinned.
 tensorflow
 numpy
 pandas

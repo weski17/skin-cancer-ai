@@ -1,13 +1,13 @@
-"""Prüft den balancierten Datensatz und die ``.npy``-Dateien auf Vollständigkeit.
+"""Checks the balanced dataset and the ``.npy`` files for completeness.
 
-Geprüft werden CSV-Struktur, Labels, Bildanzahl, fehlende und zusätzliche Dateien,
-Lesbarkeit der Bilder und die Länge der ``.npy``-Arrays. Exit-Code 0 bei Erfolg, sonst 1.
+It checks the CSV structure, labels, image count, missing and additional files, readability
+of the images and the length of the ``.npy`` arrays. Exit code 0 on success, otherwise 1.
 
-Achtung: Die Sollwerte stammen aus der ersten Datensatzversion (4081 Bilder für jede
-Klasse). Beim aktuellen Stand mit 4881 Bildern für ``mel``, ``nv`` und ``bkl`` meldet
-das Skript deshalb für diese Klassen einen Fehler.
+Caution: the expected values come from the first dataset version (4081 images for every
+class). With the current state of 4881 images for ``mel``, ``nv`` and ``bkl``, the script
+therefore reports an error for these classes.
 
-Aufruf: ``python scripts/validate_dataset.py``
+Usage: ``python scripts/validate_dataset.py``
 """
 
 import os
@@ -21,7 +21,7 @@ from pathlib import Path
 import _bootstrap  # noqa: F401
 from skin_cancer.paths import DATA_DIR as _DATA_ROOT
 
-# Logging-Konfiguration
+# Logging configuration
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s: %(message)s',
@@ -34,81 +34,81 @@ logging.basicConfig(
 # === PARAMETER ===
 BASE_DATA_DIR = str(_DATA_ROOT)
 DATASET_DIR = os.path.join(BASE_DATA_DIR, "balanced_4081_augmented")
-EXPECTED_COUNT = 4081  # Erwartete Anzahl von Bildern pro Klasse
+EXPECTED_COUNT = 4081  # Expected number of images per class
 
-# Bekannte Klassen
+# Known classes
 KNOWN_CLASSES = ['nv', 'mel', 'bkl', 'bcc', 'akiec', 'vasc', 'df']
 
 
 def check_image_integrity(image_path):
-    """Überprüft, ob ein Bild lesbar ist und eine minimale Größe hat"""
+    """Checks whether an image is readable and has a minimum size."""
     try:
         img = cv2.imread(image_path)
         if img is None:
-            return False, "Bild kann nicht gelesen werden"
+            return False, "Image cannot be read"
 
         height, width, channels = img.shape
         if height < 10 or width < 10:
-            return False, f"Bild zu klein: {width}x{height}"
+            return False, f"Image too small: {width}x{height}"
 
         file_size = os.path.getsize(image_path)
-        if file_size < 1000:  # Weniger als 1KB
-            return False, f"Dateigröße zu klein: {file_size} Bytes"
+        if file_size < 1000:  # Less than 1KB
+            return False, f"File size too small: {file_size} bytes"
 
         return True, "OK"
     except Exception as e:
-        return False, f"Fehler: {str(e)}"
+        return False, f"Error: {str(e)}"
 
 
 def validate_class_directory(class_dir, class_name):
-    """Validiert ein Klassenverzeichnis"""
-    logging.info(f"\n=== Validiere Klasse: {class_name} ===")
+    """Validates a class directory."""
+    logging.info(f"\n=== Validating class: {class_name} ===")
 
     if not os.path.exists(class_dir):
-        logging.error(f"Verzeichnis existiert nicht: {class_dir}")
+        logging.error(f"Directory does not exist: {class_dir}")
         return False
 
-    # 1. Überprüfe CSV-Datei
+    # 1. Check the CSV file
     csv_path = os.path.join(os.path.dirname(class_dir), f"{class_name}_labels.csv")
     if not os.path.exists(csv_path):
-        logging.error(f"CSV-Datei nicht gefunden: {csv_path}")
+        logging.error(f"CSV file not found: {csv_path}")
         return False
 
     try:
         df = pd.read_csv(csv_path)
-        logging.info(f"CSV-Datei gelesen: {len(df)} Einträge")
+        logging.info(f"CSV file read: {len(df)} entries")
 
-        # Überprüfe Spalten
+        # Check the columns
         required_columns = ["image_name", "label"]
         if not all(col in df.columns for col in required_columns):
             logging.error(
-                f"CSV fehlen erforderliche Spalten. Gefunden: {df.columns.tolist()}, Erwartet: {required_columns}")
+                f"CSV is missing required columns. Found: {df.columns.tolist()}, expected: {required_columns}")
             return False
 
-        # Prüfe Anzahl der Einträge
+        # Check the number of entries
         if len(df) != EXPECTED_COUNT:
-            logging.error(f"Falsche Anzahl von Einträgen in CSV: {len(df)}, erwartet: {EXPECTED_COUNT}")
+            logging.error(f"Wrong number of entries in the CSV: {len(df)}, expected: {EXPECTED_COUNT}")
             return False
 
-        # Prüfe, ob alle Labels korrekt sind
+        # Check that all labels are correct
         if not all(df["label"] == class_name):
             wrong_labels = df[df["label"] != class_name]
-            logging.error(f"Falsche Labels gefunden: {wrong_labels['label'].unique().tolist()}")
+            logging.error(f"Wrong labels found: {wrong_labels['label'].unique().tolist()}")
             return False
 
     except Exception as e:
-        logging.error(f"Fehler beim Lesen der CSV: {str(e)}")
+        logging.error(f"Error while reading the CSV: {str(e)}")
         return False
 
-    # 2. Überprüfe Bilder im Verzeichnis
+    # 2. Check the images in the directory
     image_files = [f for f in os.listdir(class_dir) if f.lower().endswith(('.jpg', '.jpeg', '.png'))]
-    logging.info(f"Bilder im Verzeichnis gefunden: {len(image_files)}")
+    logging.info(f"Images found in the directory: {len(image_files)}")
 
     if len(image_files) != EXPECTED_COUNT:
-        logging.error(f"Falsche Anzahl von Bildern: {len(image_files)}, erwartet: {EXPECTED_COUNT}")
+        logging.error(f"Wrong number of images: {len(image_files)}, expected: {EXPECTED_COUNT}")
         return False
 
-    # 3. Überprüfe, ob alle Bilder aus der CSV im Verzeichnis existieren
+    # 3. Check that all images in the CSV exist in the directory
     missing_images = []
     for img_name in df["image_name"]:
         img_path = os.path.join(class_dir, img_name)
@@ -116,11 +116,11 @@ def validate_class_directory(class_dir, class_name):
             missing_images.append(img_name)
 
     if missing_images:
-        logging.error(f"{len(missing_images)} Bilder aus CSV fehlen im Verzeichnis")
-        logging.error(f"Erste 5 fehlende Bilder: {missing_images[:5]}")
+        logging.error(f"{len(missing_images)} images from the CSV are missing from the directory")
+        logging.error(f"First 5 missing images: {missing_images[:5]}")
         return False
 
-    # 4. Überprüfe, ob alle Bilder im Verzeichnis in der CSV sind
+    # 4. Check that all images in the directory are in the CSV
     images_in_csv = set(df["image_name"])
     extra_images = []
     for img_name in image_files:
@@ -128,11 +128,11 @@ def validate_class_directory(class_dir, class_name):
             extra_images.append(img_name)
 
     if extra_images:
-        logging.error(f"{len(extra_images)} Bilder im Verzeichnis sind nicht in der CSV")
-        logging.error(f"Erste 5 zusätzliche Bilder: {extra_images[:5]}")
+        logging.error(f"{len(extra_images)} images in the directory are not in the CSV")
+        logging.error(f"First 5 additional images: {extra_images[:5]}")
         return False
 
-    # 5. Überprüfe die Integrität jedes Bildes
+    # 5. Check the integrity of every image
     bad_images = []
     for img_name in image_files:
         img_path = os.path.join(class_dir, img_name)
@@ -141,27 +141,27 @@ def validate_class_directory(class_dir, class_name):
             bad_images.append((img_name, reason))
 
     if bad_images:
-        logging.error(f"{len(bad_images)} beschädigte oder problematische Bilder gefunden")
-        logging.error(f"Erste 5 problematische Bilder: {bad_images[:5]}")
+        logging.error(f"Found {len(bad_images)} damaged or problematic images")
+        logging.error(f"First 5 problematic images: {bad_images[:5]}")
         return False
 
-    logging.info(f"✅ Klasse {class_name} erfolgreich validiert!")
+    logging.info(f"✅ Class {class_name} validated successfully!")
     return True
 
 
 def main():
-    """Validiert alle Klassenordner und meldet fehlende oder unerwartete Klassen."""
-    logging.info(f"Start der Datensatzvalidierung: {DATASET_DIR}")
+    """Validates all class folders and reports missing or unexpected classes."""
+    logging.info(f"Starting dataset validation: {DATASET_DIR}")
 
     if not os.path.exists(DATASET_DIR):
-        logging.error(f"Datensatzverzeichnis existiert nicht: {DATASET_DIR}")
+        logging.error(f"Dataset directory does not exist: {DATASET_DIR}")
         return False
 
-    # Überprüfe jede Klasse
+    # Check every class
     all_valid = True
     validated_classes = []
 
-    # Finde alle Verzeichnisse (potentielle Klassen)
+    # Find all directories (potential classes)
     for item in os.listdir(DATASET_DIR):
         class_dir = os.path.join(DATASET_DIR, item)
         if os.path.isdir(class_dir):
@@ -170,53 +170,53 @@ def main():
             if not class_valid:
                 all_valid = False
 
-    # Überprüfe, ob alle erwarteten Klassen vorhanden sind
+    # Check that all expected classes are present
     missing_classes = [cls for cls in KNOWN_CLASSES if cls not in validated_classes]
     if missing_classes:
-        logging.error(f"Fehlende Klassen: {missing_classes}")
+        logging.error(f"Missing classes: {missing_classes}")
         all_valid = False
 
-    # Überprüfe, ob es unerwartete Klassen gibt
+    # Check for unexpected classes
     extra_classes = [cls for cls in validated_classes if cls not in KNOWN_CLASSES]
     if extra_classes:
-        logging.warning(f"Unerwartete zusätzliche Klassen gefunden: {extra_classes}")
+        logging.warning(f"Unexpected additional classes found: {extra_classes}")
 
-    # Gesamtergebnis
+    # Overall result
     if all_valid:
-        logging.info("\n✅ DATENSATZ-VALIDIERUNG ERFOLGREICH!")
-        logging.info(f"Alle {len(validated_classes)} Klassen wurden erfolgreich validiert.")
-        logging.info(f"Jede Klasse hat genau {EXPECTED_COUNT} Bilder und zugehörige CSV-Einträge.")
+        logging.info("\n✅ DATASET VALIDATION SUCCESSFUL!")
+        logging.info(f"All {len(validated_classes)} classes were validated successfully.")
+        logging.info(f"Every class has exactly {EXPECTED_COUNT} images and matching CSV entries.")
     else:
-        logging.error("\n❌ DATENSATZ-VALIDIERUNG FEHLGESCHLAGEN!")
-        logging.error("Siehe oben für Details zu den aufgetretenen Problemen.")
+        logging.error("\n❌ DATASET VALIDATION FAILED!")
+        logging.error("See above for details about the problems that occurred.")
 
     return all_valid
 
 
 def validate_npy_data(npy_dir, expected_total=None):
-    """Prüft, ob alle ``.npy``-Dateien existieren und X und Y je Split gleich lang sind.
+    """Checks that all ``.npy`` files exist and that X and Y have the same length per split.
 
-    :param npy_dir: Ordner mit den ``.npy``-Dateien
-    :param expected_total: erwartete Gesamtzahl, nur für die Prozentausgabe
+    :param npy_dir: folder containing the ``.npy`` files
+    :param expected_total: expected total number, used only for the percentage output
     """
-    logging.info(f"\n=== Prüfe NPY-Dateien im Verzeichnis: {npy_dir} ===")
+    logging.info(f"\n=== Checking NPY files in directory: {npy_dir} ===")
     required_files = ['trainX.npy', 'trainY.npy', 'valX.npy', 'valY.npy', 'testX.npy', 'testY.npy']
     all_ok = True
 
-    # 1. Existenzprüfung
+    # 1. Existence check
     for fname in required_files:
         path = os.path.join(npy_dir, fname)
         if not os.path.exists(path):
-            logging.error(f"❌ Datei fehlt: {fname}")
+            logging.error(f"❌ File missing: {fname}")
             all_ok = False
 
     if not all_ok:
         return False
 
-    # 2. Lade Daten
+    # 2. Load the data
     data = {f.split('.')[0]: np.load(os.path.join(npy_dir, f), mmap_mode='r') for f in required_files}
 
-    # 3. Prüfungen
+    # 3. Checks
     sets = ['train', 'val', 'test']
     total_samples = 0
     for s in sets:
@@ -224,18 +224,18 @@ def validate_npy_data(npy_dir, expected_total=None):
         total_samples += len(X)
 
         if len(X) != len(Y):
-            logging.error(f"❌ {s.upper()}: Anzahl von X und Y stimmt nicht überein ({len(X)} vs {len(Y)})")
+            logging.error(f"❌ {s.upper()}: number of X and Y does not match ({len(X)} vs {len(Y)})")
             all_ok = False
         else:
-            logging.info(f"✅ {s.capitalize()}-Set: {len(X)} Samples")
+            logging.info(f"✅ {s.capitalize()} set: {len(X)} samples")
 
-    # 4. Verteilung prüfen (optional)
+    # 4. Check the distribution (optional)
     if expected_total:
-        logging.info(f"→ Erwartete Gesamtanzahl: {expected_total}")
+        logging.info(f"→ Expected total number: {expected_total}")
         for s in sets:
             count = len(data[f"{s}X"])
             pct = (count / expected_total) * 100
-            logging.info(f"{s.capitalize()}: {count} Samples ({pct:.1f}%)")
+            logging.info(f"{s.capitalize()}: {count} samples ({pct:.1f}%)")
 
     return all_ok
 
@@ -243,12 +243,12 @@ def validate_npy_data(npy_dir, expected_total=None):
 if __name__ == "__main__":
     success = main()
 
-    # → NPY-Validierung hinzufügen
+    # → Add the NPY validation
     npy_dir = os.path.join(BASE_DATA_DIR, "model_data", "npy_files")
     npy_ok = validate_npy_data(npy_dir, expected_total=28567)  # 19999 + 4284 + 4284
 
-    # → Kombiniere Ergebnisse
+    # → Combine the results
     all_ok = success and npy_ok
 
-    # → Beende Programm mit entsprechendem Code
+    # → Exit the program with the corresponding code
     exit(0 if all_ok else 1)

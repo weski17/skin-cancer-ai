@@ -1,14 +1,14 @@
-"""CNN-Varianten der Experimente.
+"""CNN variants used in the experiments.
 
-Jede Funktion ``create_*(input_shape, num_classes)`` liefert ein kompiliertes Keras-Modell
-(Adam, kategorische Kreuzentropie, Metrik Accuracy, XLA über ``jit_compile=True``).
-Die Varianten ändern Schritt für Schritt Aktivierung, Dropout, Batch-Normalisierung,
-L2-Gewicht, Kernelgröße und Tiefe; welche Variante welchen Ergebnisordner erzeugt hat,
-steht in ``docs/EXPERIMENTS.md``.
+Every function ``create_*(input_shape, num_classes)`` returns a compiled Keras model
+(Adam, categorical cross-entropy, accuracy metric, XLA through ``jit_compile=True``).
+The variants change activation, dropout, batch normalization, L2 weight, kernel size and
+depth step by step; which variant produced which result folder is listed in
+``docs/EXPERIMENTS.md``.
 
-:data:`MODEL_DICT` legt fest, welche Varianten ``scripts/train.py`` trainiert.
-Die mixed-precision-Policy wird nicht hier, sondern in :mod:`skin_cancer.train` gesetzt,
-bevor die Modelle gebaut werden.
+:data:`MODEL_DICT` defines which variants ``scripts/train.py`` trains.
+The mixed precision policy is not set here but in :mod:`skin_cancer.train`, before the
+models are built.
 """
 
 import tensorflow as tf
@@ -16,26 +16,26 @@ from tensorflow.keras import layers, models
 
 
 def create_base_model(input_shape, num_classes):
-    """Einfaches CNN mit 5 Convolutional Layers und 2 Dense Layers"""
+    """Simple CNN with 5 convolutional layers and 2 dense layers."""
     model = models.Sequential([
-        # Block 1: 2 Conv Layers mit 32 Filtern
+        # Block 1: 2 conv layers with 32 filters
         layers.Conv2D(32, (3, 3), activation='relu', padding='same', input_shape=input_shape),
         layers.Conv2D(32, (3, 3), activation='relu', padding='same'),
         layers.MaxPooling2D((2, 2)),
         layers.Dropout(0.25),
 
-        # Block 2: 2 Conv Layers mit 64 Filtern
+        # Block 2: 2 conv layers with 64 filters
         layers.Conv2D(64, (3, 3), activation='relu', padding='same'),
         layers.Conv2D(64, (3, 3), activation='relu', padding='same'),
         layers.MaxPooling2D((2, 2)),
         layers.Dropout(0.25),
 
-        # Block 3: 1 Conv Layer mit 128 Filtern
+        # Block 3: 1 conv layer with 128 filters
         layers.Conv2D(128, (3, 3), activation='relu', padding='same'),
         layers.MaxPooling2D((2, 2)),
         layers.Dropout(0.25),
 
-        # Fully Connected Layers: 2 Dense Layers
+        # Fully connected layers: 2 dense layers
         layers.Flatten(),
         layers.Dense(256, activation='relu'),
         layers.Dropout(0.5),
@@ -52,9 +52,9 @@ def create_base_model(input_shape, num_classes):
 
 
 def create_leaky_relu_model(input_shape, num_classes):
-    """Einfaches CNN mit 5 Convolutional Layers und 2 Dense Layers, mit LeakyReLU"""
+    """Simple CNN with 5 convolutional layers and 2 dense layers, with LeakyReLU."""
     model = models.Sequential([
-        # Block 1: 2 Conv Layers mit 32 Filtern
+        # Block 1: 2 conv layers with 32 filters
         layers.Conv2D(32, (3, 3), padding='same', input_shape=input_shape),
         layers.LeakyReLU(alpha=0.1),
         layers.Conv2D(32, (3, 3), padding='same'),
@@ -62,7 +62,7 @@ def create_leaky_relu_model(input_shape, num_classes):
         layers.MaxPooling2D((2, 2)),
         layers.Dropout(0.25),
 
-        # Block 2: 2 Conv Layers mit 64 Filtern
+        # Block 2: 2 conv layers with 64 filters
         layers.Conv2D(64, (3, 3), padding='same'),
         layers.LeakyReLU(alpha=0.1),
         layers.Conv2D(64, (3, 3), padding='same'),
@@ -70,13 +70,13 @@ def create_leaky_relu_model(input_shape, num_classes):
         layers.MaxPooling2D((2, 2)),
         layers.Dropout(0.25),
 
-        # Block 3: 1 Conv Layer mit 128 Filtern
+        # Block 3: 1 conv layer with 128 filters
         layers.Conv2D(128, (3, 3), padding='same'),
         layers.LeakyReLU(alpha=0.1),
         layers.MaxPooling2D((2, 2)),
         layers.Dropout(0.25),
 
-        # Fully Connected Layers: 2 Dense Layers
+        # Fully connected layers: 2 dense layers
         layers.Flatten(),
         layers.Dense(256),
         layers.LeakyReLU(alpha=0.1),
@@ -95,7 +95,7 @@ def create_leaky_relu_model(input_shape, num_classes):
 
 
 def create_leaky_relu_model_005(input_shape, num_classes):
-    """LeakyReLU mit alpha = 0.05"""
+    """LeakyReLU with alpha = 0.05."""
     model = models.Sequential([
         layers.Conv2D(32, (3, 3), padding='same', input_shape=input_shape),
         layers.LeakyReLU(alpha=0.05),
@@ -133,7 +133,7 @@ def create_leaky_relu_model_005(input_shape, num_classes):
 
 
 def create_leaky_relu_model_015(input_shape, num_classes):
-    """LeakyReLU mit alpha = 0.15"""
+    """LeakyReLU with alpha = 0.15."""
     model = models.Sequential([
         layers.Conv2D(32, (3, 3), padding='same', input_shape=input_shape),
         layers.LeakyReLU(alpha=0.15),
@@ -171,35 +171,35 @@ def create_leaky_relu_model_015(input_shape, num_classes):
 
 
 def create_leaky_relu_model_dropout_custom(input_shape, num_classes):
-    """CNN mit LeakyReLU, Dropout 0.3 und 0.6"""
+    """CNN with LeakyReLU, dropout 0.3 and 0.6."""
     model = models.Sequential([
-        # Block 1: 2 Conv Layers mit 32 Filtern
+        # Block 1: 2 conv layers with 32 filters
         layers.Conv2D(32, (3, 3), padding='same', input_shape=input_shape),
         layers.LeakyReLU(alpha=0.1),
         layers.Conv2D(32, (3, 3), padding='same'),
         layers.LeakyReLU(alpha=0.1),
         layers.MaxPooling2D((2, 2)),
-        layers.Dropout(0.3),  # angepasst
+        layers.Dropout(0.3),  # changed
 
-        # Block 2: 2 Conv Layers mit 64 Filtern
+        # Block 2: 2 conv layers with 64 filters
         layers.Conv2D(64, (3, 3), padding='same'),
         layers.LeakyReLU(alpha=0.1),
         layers.Conv2D(64, (3, 3), padding='same'),
         layers.LeakyReLU(alpha=0.1),
         layers.MaxPooling2D((2, 2)),
-        layers.Dropout(0.3),  # angepasst
+        layers.Dropout(0.3),  # changed
 
-        # Block 3: 1 Conv Layer mit 128 Filtern
+        # Block 3: 1 conv layer with 128 filters
         layers.Conv2D(128, (3, 3), padding='same'),
         layers.LeakyReLU(alpha=0.1),
         layers.MaxPooling2D((2, 2)),
-        layers.Dropout(0.3),  # angepasst
+        layers.Dropout(0.3),  # changed
 
-        # Fully Connected Layers: 2 Dense Layers
+        # Fully connected layers: 2 dense layers
         layers.Flatten(),
         layers.Dense(256),
         layers.LeakyReLU(alpha=0.1),
-        layers.Dropout(0.6),  # angepasst
+        layers.Dropout(0.6),  # changed
         layers.Dense(num_classes, activation='softmax')
     ])
     model.compile(
@@ -214,44 +214,44 @@ def create_leaky_relu_model_dropout_custom(input_shape, num_classes):
 
 
 def create_leaky_relu_model_dropout_batchnormalization(input_shape, num_classes):
-    """CNN mit LeakyReLU, Dropout 0.3 und 0.6, plus BatchNormalization."""
+    """CNN with LeakyReLU, dropout 0.3 and 0.6, plus batch normalization."""
     model = models.Sequential([
-        # Block 1: 2 Conv Layers mit 32 Filtern
+        # Block 1: 2 conv layers with 32 filters
         layers.Conv2D(32, (3, 3), padding='same', input_shape=input_shape),
-        layers.BatchNormalization(),    # <-- NEU
+        layers.BatchNormalization(),    # <-- NEW
         layers.LeakyReLU(alpha=0.1),
 
         layers.Conv2D(32, (3, 3), padding='same'),
-        layers.BatchNormalization(),    # <-- NEU
+        layers.BatchNormalization(),    # <-- NEW
         layers.LeakyReLU(alpha=0.1),
 
         layers.MaxPooling2D((2, 2)),
         layers.Dropout(0.3),
 
-        # Block 2: 2 Conv Layers mit 64 Filtern
+        # Block 2: 2 conv layers with 64 filters
         layers.Conv2D(64, (3, 3), padding='same'),
-        layers.BatchNormalization(),    # <-- NEU
+        layers.BatchNormalization(),    # <-- NEW
         layers.LeakyReLU(alpha=0.1),
 
         layers.Conv2D(64, (3, 3), padding='same'),
-        layers.BatchNormalization(),    # <-- NEU
+        layers.BatchNormalization(),    # <-- NEW
         layers.LeakyReLU(alpha=0.1),
 
         layers.MaxPooling2D((2, 2)),
         layers.Dropout(0.3),
 
-        # Block 3: 1 Conv Layer mit 128 Filtern
+        # Block 3: 1 conv layer with 128 filters
         layers.Conv2D(128, (3, 3), padding='same'),
-        layers.BatchNormalization(),    # <-- NEU
+        layers.BatchNormalization(),    # <-- NEW
         layers.LeakyReLU(alpha=0.1),
 
         layers.MaxPooling2D((2, 2)),
         layers.Dropout(0.3),
 
-        # Fully Connected Layers: 2 Dense Layers
+        # Fully connected layers: 2 dense layers
         layers.Flatten(),
         layers.Dense(256),
-        layers.BatchNormalization(),    # <-- NEU
+        layers.BatchNormalization(),    # <-- NEW
         layers.LeakyReLU(alpha=0.1),
         layers.Dropout(0.6),
         layers.Dense(num_classes, activation='softmax')
@@ -268,8 +268,8 @@ def create_leaky_relu_model_dropout_batchnormalization(input_shape, num_classes)
 
 
 def create_leaky_relu_model_l2_batchnorm(input_shape, num_classes):
-    """CNN mit LeakyReLU, Dropout, BatchNormalization und fester L2-Regularisierung (1e-4)."""
-    l2_reg = tf.keras.regularizers.l2(1e-4)  # Feste L2-Regularisierung
+    """CNN with LeakyReLU, dropout, batch normalization and fixed L2 regularization (1e-4)."""
+    l2_reg = tf.keras.regularizers.l2(1e-4)  # Fixed L2 regularization
 
     model = models.Sequential([
         # Block 1
@@ -311,7 +311,7 @@ def create_leaky_relu_model_l2_batchnorm(input_shape, num_classes):
         layers.LeakyReLU(alpha=0.1),
         layers.Dropout(0.6),
 
-        layers.Dense(num_classes, activation='softmax')  # Keine Regularisierung nötig hier
+        layers.Dense(num_classes, activation='softmax')  # No regularization needed here
     ])
 
     model.compile(
@@ -325,8 +325,8 @@ def create_leaky_relu_model_l2_batchnorm(input_shape, num_classes):
 
 
 def create_leaky_relu_model_l2_3_batchnorm(input_shape, num_classes):
-    """CNN mit LeakyReLU, Dropout, BatchNormalization und fester L2-Regularisierung (1e-3)."""
-    l2_reg = tf.keras.regularizers.l2(1e-3)  # Feste L2-Regularisierung
+    """CNN with LeakyReLU, dropout, batch normalization and fixed L2 regularization (1e-3)."""
+    l2_reg = tf.keras.regularizers.l2(1e-3)  # Fixed L2 regularization
 
     model = models.Sequential([
         # Block 1
@@ -368,7 +368,7 @@ def create_leaky_relu_model_l2_3_batchnorm(input_shape, num_classes):
         layers.LeakyReLU(alpha=0.1),
         layers.Dropout(0.6),
 
-        layers.Dense(num_classes, activation='softmax')  # Keine Regularisierung nötig hier
+        layers.Dense(num_classes, activation='softmax')  # No regularization needed here
     ])
 
     model.compile(
@@ -382,8 +382,8 @@ def create_leaky_relu_model_l2_3_batchnorm(input_shape, num_classes):
 
 
 def create_leaky_relu_model_l2_5_batchnorm(input_shape, num_classes):
-    """CNN mit LeakyReLU, Dropout, BatchNormalization und fester L2-Regularisierung (1e-5)."""
-    l2_reg = tf.keras.regularizers.l2(1e-5)  # Feste L2-Regularisierung
+    """CNN with LeakyReLU, dropout, batch normalization and fixed L2 regularization (1e-5)."""
+    l2_reg = tf.keras.regularizers.l2(1e-5)  # Fixed L2 regularization
 
     model = models.Sequential([
         # Block 1
@@ -425,7 +425,7 @@ def create_leaky_relu_model_l2_5_batchnorm(input_shape, num_classes):
         layers.LeakyReLU(alpha=0.1),
         layers.Dropout(0.6),
 
-        layers.Dense(num_classes, activation='softmax')  # Keine Regularisierung nötig hier
+        layers.Dense(num_classes, activation='softmax')  # No regularization needed here
     ])
 
     model.compile(
@@ -439,7 +439,7 @@ def create_leaky_relu_model_l2_5_batchnorm(input_shape, num_classes):
 
 
 def create_leaky_relu_model_l2_batchnorm_D4_D6(input_shape, num_classes):
-    """CNN mit LeakyReLU, BatchNormalization, L2-Regularisierung (1e-4) und Dropout 0.4 (Conv), 0.6 (Dense)."""
+    """CNN with LeakyReLU, batch normalization, L2 regularization (1e-4) and dropout 0.4 (conv), 0.6 (dense)."""
     l2_reg = tf.keras.regularizers.l2(1e-4)
 
     model = models.Sequential([
@@ -453,7 +453,7 @@ def create_leaky_relu_model_l2_batchnorm_D4_D6(input_shape, num_classes):
         layers.LeakyReLU(alpha=0.1),
 
         layers.MaxPooling2D((2, 2)),
-        layers.Dropout(0.4),  # angehoben
+        layers.Dropout(0.4),  # increased
 
         # Block 2
         layers.Conv2D(64, (3, 3), padding='same', kernel_regularizer=l2_reg),
@@ -465,7 +465,7 @@ def create_leaky_relu_model_l2_batchnorm_D4_D6(input_shape, num_classes):
         layers.LeakyReLU(alpha=0.1),
 
         layers.MaxPooling2D((2, 2)),
-        layers.Dropout(0.4),  # angehoben
+        layers.Dropout(0.4),  # increased
 
         # Block 3
         layers.Conv2D(128, (3, 3), padding='same', kernel_regularizer=l2_reg),
@@ -473,14 +473,14 @@ def create_leaky_relu_model_l2_batchnorm_D4_D6(input_shape, num_classes):
         layers.LeakyReLU(alpha=0.1),
 
         layers.MaxPooling2D((2, 2)),
-        layers.Dropout(0.4),  # angehoben
+        layers.Dropout(0.4),  # increased
 
         # Fully Connected
         layers.Flatten(),
         layers.Dense(256, kernel_regularizer=l2_reg),
         layers.BatchNormalization(),
         layers.LeakyReLU(alpha=0.1),
-        layers.Dropout(0.6),  # bleibt
+        layers.Dropout(0.6),  # unchanged
 
         layers.Dense(num_classes, activation='softmax')
     ])
@@ -496,7 +496,7 @@ def create_leaky_relu_model_l2_batchnorm_D4_D6(input_shape, num_classes):
 
 
 def create_leaky_relu_model_l2_batchnorm_D35_D6(input_shape, num_classes):
-    """CNN mit LeakyReLU, BatchNormalization, L2-Regularisierung (1e-4) und Dropout 0.35 (Conv), 0.6 (Dense)."""
+    """CNN with LeakyReLU, batch normalization, L2 regularization (1e-4) and dropout 0.35 (conv), 0.6 (dense)."""
     l2_reg = tf.keras.regularizers.l2(1e-4)
 
     model = models.Sequential([
@@ -510,7 +510,7 @@ def create_leaky_relu_model_l2_batchnorm_D35_D6(input_shape, num_classes):
         layers.LeakyReLU(alpha=0.1),
 
         layers.MaxPooling2D((2, 2)),
-        layers.Dropout(0.35),  # leicht gesenkt
+        layers.Dropout(0.35),  # slightly reduced
 
         # Block 2
         layers.Conv2D(64, (3, 3), padding='same', kernel_regularizer=l2_reg),
@@ -537,7 +537,7 @@ def create_leaky_relu_model_l2_batchnorm_D35_D6(input_shape, num_classes):
         layers.Dense(256, kernel_regularizer=l2_reg),
         layers.BatchNormalization(),
         layers.LeakyReLU(alpha=0.1),
-        layers.Dropout(0.6),  # bleibt
+        layers.Dropout(0.6),  # unchanged
 
         layers.Dense(num_classes, activation='softmax')
     ])
@@ -553,7 +553,7 @@ def create_leaky_relu_model_l2_batchnorm_D35_D6(input_shape, num_classes):
 
 
 def create_leaky_relu_model_l2_batchnorm_D35_Drop065(input_shape, num_classes):
-    """CNN mit LeakyReLU, BatchNormalization, L2-Regularisierung (1e-4), Dropout 0.35 (Conv), 0.65 (Dense)."""
+    """CNN with LeakyReLU, batch normalization, L2 regularization (1e-4), dropout 0.35 (conv), 0.65 (dense)."""
     l2_reg = tf.keras.regularizers.l2(1e-4)
 
     model = models.Sequential([
@@ -594,7 +594,7 @@ def create_leaky_relu_model_l2_batchnorm_D35_Drop065(input_shape, num_classes):
         layers.Dense(256, kernel_regularizer=l2_reg),
         layers.BatchNormalization(),
         layers.LeakyReLU(alpha=0.1),
-        layers.Dropout(0.65),  # angepasst von 0.6 auf 0.65
+        layers.Dropout(0.65),  # changed from 0.6 to 0.65
 
         layers.Dense(num_classes, activation='softmax')
     ])
@@ -610,7 +610,7 @@ def create_leaky_relu_model_l2_batchnorm_D35_Drop065(input_shape, num_classes):
 
 
 def create_leaky_relu_model_l2_batchnorm_D35_D6_K5(input_shape, num_classes):
-    """CNN mit LeakyReLU, BatchNormalization, L2-Regularisierung (1e-4) und Dropout 0.35 (Conv), 0.6 (Dense), 5x5-Kerneln."""
+    """CNN with LeakyReLU, batch normalization, L2 regularization (1e-4) and dropout 0.35 (conv), 0.6 (dense), 5x5 kernels."""
     l2_reg = tf.keras.regularizers.l2(1e-4)
 
     model = models.Sequential([
@@ -667,7 +667,7 @@ def create_leaky_relu_model_l2_batchnorm_D35_D6_K5(input_shape, num_classes):
 
 
 def create_leaky_relu_model_l2_batchnorm_D35_D6_v2(input_shape, num_classes):
-    """CNN mit 6 Conv-Layers, LeakyReLU, BatchNorm, L2-Regularisierung (1e-4), Dropout 0.35 (Conv), 0.6 (Dense)."""
+    """CNN with 6 conv layers, LeakyReLU, batch norm, L2 regularization (1e-4), dropout 0.35 (conv), 0.6 (dense)."""
     l2_reg = tf.keras.regularizers.l2(1e-4)
 
     model = models.Sequential([
@@ -729,8 +729,8 @@ def create_leaky_relu_model_l2_batchnorm_D35_D6_v2(input_shape, num_classes):
 
 def create_leaky_relu_model_l2_batchnorm_D35_D6_Dense3(input_shape, num_classes):
     """
-    CNN wie D35_D6, aber mit einem zusätzlichen Dense-Layer (128) hinter dem
-    256er-Layer, also 256 → 128 → Softmax.
+    CNN like D35_D6, but with an additional dense layer (128) after the
+    256 layer, i.e. 256 → 128 → softmax.
     """
     l2_reg = tf.keras.regularizers.l2(1e-4)
 
@@ -788,8 +788,8 @@ def create_leaky_relu_model_l2_batchnorm_D35_D6_Dense3(input_shape, num_classes)
 
 def create_leaky_relu_model_l2_batchnorm_D35_D6_Conv4_Dense3(input_shape, num_classes):
     """
-    CNN wie D35_D6_Dense3, aber mit einem zusätzlichen Conv-Block (256 Filter)
-    + zwei Dense-Layern vor dem finalen Softmax.
+    CNN like D35_D6_Dense3, but with an additional conv block (256 filters)
+    + two dense layers before the final softmax.
     """
     l2_reg = tf.keras.regularizers.l2(1e-4)
 
@@ -821,7 +821,7 @@ def create_leaky_relu_model_l2_batchnorm_D35_D6_Conv4_Dense3(input_shape, num_cl
         layers.MaxPooling2D((2, 2)),
         layers.Dropout(0.35),
 
-        # 🆕 Block 4 – zusätzlicher Conv (256 Filter)
+        # 🆕 Block 4 – additional conv layer (256 filters)
         layers.Conv2D(256, (3, 3), padding='same', kernel_regularizer=l2_reg),
         layers.BatchNormalization(),
         layers.LeakyReLU(alpha=0.1),
@@ -853,17 +853,17 @@ def create_leaky_relu_model_l2_batchnorm_D35_D6_Conv4_Dense3(input_shape, num_cl
     return model
 
 
-# Varianten, die ein Trainingslauf der Reihe nach trainiert. Weitere Funktionen aus
-# diesem Modul lassen sich hier mit demselben Schema eintragen.
+# Variants that one training run trains one after another. Other functions from this
+# module can be added here using the same pattern.
 MODEL_DICT = {
     "create_leaky_relu_model_l2_batchnorm_D35_D6_Dense3": {
         "name": "create_leaky_relu_model_l2_batchnorm_D35_D6_Dense3",
-        "description": "LeakyReLU mit BatchNormalization, L2=1e-4, 3 Dense-Layer (256 → 128 → Softmax), Dropout 0.35 nach Conv, 0.6/0.5 nach Dense",
+        "description": "LeakyReLU with batch normalization, L2=1e-4, 3 dense layers (256 → 128 → softmax), dropout 0.35 after conv, 0.6/0.5 after dense",
         "create_fn": create_leaky_relu_model_l2_batchnorm_D35_D6_Dense3
     },
     "create_leaky_relu_model_l2_batchnorm_D35_D6_Conv4_Dense3": {
         "name": "create_leaky_relu_model_l2_batchnorm_D35_D6_Conv4_Dense3",
-        "description": "LeakyReLU mit BatchNormalization, L2=1e-4, 4 Conv-Blöcke (inkl. 256er), 3 Dense-Layer, Dropout 0.35 nach Conv, 0.6/0.5 nach Dense",
+        "description": "LeakyReLU with batch normalization, L2=1e-4, 4 conv blocks (incl. the 256-filter one), 3 dense layers, dropout 0.35 after conv, 0.6/0.5 after dense",
         "create_fn": create_leaky_relu_model_l2_batchnorm_D35_D6_Conv4_Dense3
     }
 }

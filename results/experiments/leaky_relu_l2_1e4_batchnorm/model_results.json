@@ -1,6 +1,6 @@
 {
     "name": "leaky_relu_l2_batchnorm",
-    "description": "LeakyReLU mit BatchNormalization und fester L2-Regularisierung (1e-4)",
+    "description": "LeakyReLU with batch normalization and fixed L2 regularization (1e-4)",
     "architecture": {
         "layers": [
             {

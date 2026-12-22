@@ -1,18 +1,18 @@
-# Überschneidung zwischen Training und Test
+# Overlap between training and test
 
-Erzeugt mit `python3 scripts/check_leakage.py` aus den versionierten CSV-Dateien.
+Generated with `python3 scripts/check_leakage.py` from the versioned CSV files.
 
-| Klasse | Train | Val | Test | Test: augmentierte Kopie | Test: Original auch im Training | Test: Läsion auch im Training |
+| Class | Train | Val | Test | Test: augmented copy | Test: original also in training | Test: lesion also in training |
 |:--|--:|--:|--:|--:|--:|--:|
-| akiec | 2856 | 612 | 613 | 554 | 613 | 613 |
-| bcc | 2856 | 612 | 613 | 519 | 613 | 613 |
-| bkl | 3657 | 612 | 612 | 458 | 594 | 609 |
-| df | 2856 | 612 | 613 | 596 | 613 | 613 |
-| mel | 3657 | 612 | 612 | 476 | 593 | 610 |
-| nv | 3657 | 612 | 612 | 0 | 0 | 146 |
-| vasc | 2856 | 612 | 613 | 590 | 613 | 613 |
-| **gesamt** | 22395 | 4284 | 4288 | 3193 | 3639 | 3817 |
+| akiec | 2,856 | 612 | 613 | 554 | 613 | 613 |
+| bcc | 2,856 | 612 | 613 | 519 | 613 | 613 |
+| bkl | 3,657 | 612 | 612 | 458 | 594 | 609 |
+| df | 2,856 | 612 | 613 | 596 | 613 | 613 |
+| mel | 3,657 | 612 | 612 | 476 | 593 | 610 |
+| nv | 3,657 | 612 | 612 | 0 | 0 | 146 |
+| vasc | 2,856 | 612 | 613 | 590 | 613 | 613 |
+| **total** | 22,395 | 4,284 | 4,288 | 3,193 | 3,639 | 3,817 |
 
-- **84,9 %** der Testbilder stammen aus einem Originalbild, das (ggf. augmentiert) auch im Training liegt.
-- **89,0 %** zeigen eine Läsion, die auch im Training vorkommt.
-- Nur **471** von 4288 Testbildern haben keine Läsion mit dem Training gemeinsam.
+- **84.9%** of the test images come from an original image that is also in the training set (possibly augmented).
+- **89.0%** show a lesion that also occurs in the training set.
+- Only **471** of 4,288 test images share no lesion with the training set.

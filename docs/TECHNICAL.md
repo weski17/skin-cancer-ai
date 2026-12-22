@@ -1,4 +1,4 @@
-# Technische Dokumentation
+# Technical documentation
 
 ## 1. Installation
 
@@ -8,52 +8,52 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Die Paketversionen der ursprünglichen Trainingsumgebung sind nicht festgehalten, deshalb sind sie
-nicht gepinnt. Trainiert wurde unter Windows mit WSL; laut ursprünglicher README auf einer
-NVIDIA GTX 1060 mit 6 GB. Ein Lauf über 26 Epochen dauerte je nach Variante rund 50 bis
-125 Minuten (`performance` in `model_results.json`).
+The package versions of the original training environment were not recorded, so they are not
+pinned. Training was done on Windows with WSL; according to the original README on an
+NVIDIA GTX 1060 with 6 GB. A run of 26 epochs took about 50 to 125 minutes depending on the
+variant (`performance` in `model_results.json`).
 
-## 2. Ablauf
+## 2. Workflow
 
-| Schritt | Befehl | Ergebnis |
+| Step | Command | Result |
 |:--|:--|:--|
-| 0 | HAM10000 laden, Bilder auf 224×224 skalieren | `data/processed/*.jpg` (auch in Unterordnern) |
+| 0 | download HAM10000, resize images to 224×224 | `data/processed/*.jpg` (also in subfolders) |
 | 1 | `make data` | `data/balanced_4081_augmented/` |
 | 2 | `make npy` | `data/model_data/npy_files/*.npy` |
-| 3 | `make train` | `runs/<variante>/` |
-| – | `make leakage`, `make summary` | `results/leakage.md`, `results/summary.md` (ohne TensorFlow) |
+| 3 | `make train` | `runs/<variant>/` |
+| – | `make leakage`, `make summary` | `results/leakage.md`, `results/summary.md` (without TensorFlow) |
 
-Schritt 0 ist nicht Teil des Codes, siehe [`DATA.md`](DATA.md#6-nicht-im-code-enthalten-skalierung-auf-224x224).
+Step 0 is not part of the code, see [`DATA.md`](DATA.md#6-not-included-in-the-code-scaling-to-224x224).
 
-> Schritt 1 **überschreibt** die versionierten CSV-Dateien mit einer neuen Zufallsauswahl.
-> Mit `git restore data/balanced_4081_augmented` kommt der dokumentierte Stand zurück.
+> Step 1 **overwrites** the versioned CSV files with a new random selection.
+> `git restore data/balanced_4081_augmented` brings back the documented state.
 
-## 3. Aufbau
+## 3. Layout
 
 ```
 src/skin_cancer/
-  paths.py    Pfade relativ zum Repository
-  data.py     DataGenerator (Memory-Mapping)
-  models.py   CNN-Varianten und MODEL_DICT
-  train.py    GPU-Setup, Training, Auswertung, Abbildungen
-scripts/      Kommandozeilen-Einstiege
+  paths.py    paths relative to the repository
+  data.py     DataGenerator (memory mapping)
+  models.py   CNN variants and MODEL_DICT
+  train.py    GPU setup, training, evaluation, figures
+scripts/      command-line entry points
 ```
 
-Umgebungsvariablen:
+Environment variables:
 
-| Variable | Standard | Zweck |
+| Variable | Default | Purpose |
 |:--|:--|:--|
-| `SKIN_CANCER_DATA_DIR` | `data/` | Datenordner |
-| `SKIN_CANCER_RUNS_DIR` | `runs/` | Ausgabe neuer Läufe |
+| `SKIN_CANCER_DATA_DIR` | `data/` | data folder |
+| `SKIN_CANCER_RUNS_DIR` | `runs/` | output of new runs |
 
-## 4. Bekannte Probleme
+## 4. Known issues
 
-- `prepare_npy.py` meldet am Ende `FEHLER IN DER DATENVORBEREITUNG`, obwohl die `.npy`-Dateien
-  gespeichert wurden: `verify_directory_structure` erwartet für alle Klassen 2.856 Trainingsbilder,
-  `mel`, `nv` und `bkl` haben 3.657.
-- `validate_dataset.py` erwartet noch 4.081 Bilder je Klasse und schlägt für `mel`, `nv`, `bkl` fehl.
-- `prepare_npy.py` ersetzt nicht lesbare Bilder durch schwarze Bilder und protokolliert das nur.
-- `prepare_npy.py` hält alle Bilder als `float32` gleichzeitig im Arbeitsspeicher. Bei 30.967
-  Bildern zu 224×224×3 sind das rund 17 GiB, beim Umwandeln in Arrays zeitweise mehr.
-- `augment_dataset.py` setzt keinen Zufalls-Seed.
-- Die Ausgabeschicht läuft unter `mixed_float16`; Keras empfiehlt dafür `float32`.
+- `prepare_npy.py` reports `ERROR IN DATA PREPARATION` at the end although the `.npy` files were
+  saved: `verify_directory_structure` expects 2,856 training images for all classes, but `mel`,
+  `nv` and `bkl` have 3,657.
+- `validate_dataset.py` still expects 4,081 images per class and fails for `mel`, `nv`, `bkl`.
+- `prepare_npy.py` replaces unreadable images with black images and only logs this.
+- `prepare_npy.py` holds all images in memory as `float32` at the same time. For 30,967 images of
+  224×224×3 that is about 17 GiB, temporarily more while converting to arrays.
+- `augment_dataset.py` does not set a random seed.
+- The output layer runs under `mixed_float16`; Keras recommends `float32` for it.

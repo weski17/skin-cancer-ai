@@ -1,24 +1,24 @@
-"""Zentrale Pfaddefinitionen.
+"""Central path definitions.
 
-Alle Skripte lösen Dateien relativ zum Repository auf statt relativ zum aktuellen
-Arbeitsverzeichnis. Liegen Daten oder Läufe woanders, lassen sie sich über
-Umgebungsvariablen umleiten.
+All scripts resolve files relative to the repository instead of the current working
+directory. If data or runs are located elsewhere, they can be redirected through
+environment variables.
 """
 
 import os
 from pathlib import Path
 
-#: Wurzel des Repositorys (``src/skin_cancer/paths.py`` -> drei Ebenen nach oben).
+#: Repository root (``src/skin_cancer/paths.py`` -> three levels up).
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
-#: Datenordner (``SKIN_CANCER_DATA_DIR``): ``processed/``, ``balanced_4081_augmented/``, ``model_data/``.
+#: Data folder (``SKIN_CANCER_DATA_DIR``): ``processed/``, ``balanced_4081_augmented/``, ``model_data/``.
 DATA_DIR = Path(os.environ.get("SKIN_CANCER_DATA_DIR", REPO_ROOT / "data"))
 
-#: Von ``scripts/prepare_npy.py`` erzeugte ``.npy``-Dateien (nicht versioniert).
+#: ``.npy`` files produced by ``scripts/prepare_npy.py`` (not versioned).
 NPY_DIR = DATA_DIR / "model_data" / "npy_files"
 
-#: Neue Trainingsläufe (``SKIN_CANCER_RUNS_DIR``), von git ignoriert.
+#: New training runs (``SKIN_CANCER_RUNS_DIR``), ignored by git.
 RUNS_DIR = Path(os.environ.get("SKIN_CANCER_RUNS_DIR", REPO_ROOT / "runs"))
 
-#: Versionierte Ergebnisse der abgeschlossenen Läufe.
+#: Versioned results of the completed runs.
 RESULTS_DIR = REPO_ROOT / "results"

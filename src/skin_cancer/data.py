@@ -1,8 +1,8 @@
-"""Batch-Lieferung für große NumPy-Arrays.
+"""Batch delivery for large NumPy arrays.
 
-Die von ``scripts/prepare_npy.py`` erzeugten Arrays enthalten alle Bilder eines Splits als
-``float32`` und passen nicht zwingend in den Speicher. :class:`DataGenerator` öffnet sie
-deshalb mit Memory-Mapping und lädt pro Batch nur die benötigten Bilder.
+The arrays produced by ``scripts/prepare_npy.py`` contain all images of a split as ``float32``
+and do not necessarily fit into memory. :class:`DataGenerator` therefore opens them with
+memory mapping and loads only the images needed for each batch.
 """
 
 import numpy as np
@@ -10,22 +10,22 @@ import tensorflow as tf
 
 
 class DataGenerator(tf.keras.utils.Sequence):
-    """Keras-``Sequence`` über ein Paar aus Bild- und Label-Datei (``.npy``)."""
+    """Keras ``Sequence`` over a pair of image and label files (``.npy``)."""
 
     def __init__(self, x_path, y_path, batch_size=32, shuffle=True):
-        """Öffnet beide Dateien per Memory-Mapping.
+        """Opens both files with memory mapping.
 
-        :param x_path: Pfad zur Bild-Datei (``.npy``)
-        :param y_path: Pfad zur One-Hot-Label-Datei (``.npy``)
-        :param batch_size: Bilder pro Batch
-        :param shuffle: Reihenfolge zu Beginn und nach jeder Epoche mischen
+        :param x_path: path to the image file (``.npy``)
+        :param y_path: path to the one-hot label file (``.npy``)
+        :param batch_size: images per batch
+        :param shuffle: shuffle the order at the start and after every epoch
         """
         self.x_path = x_path
         self.y_path = y_path
         self.batch_size = batch_size
         self.shuffle = shuffle
 
-        # Memory-Mapping für große Dateien
+        # Memory mapping for large files
         self.x_data = np.load(x_path, mmap_mode='r')
         self.y_data = np.load(y_path, mmap_mode='r')
 
@@ -33,17 +33,17 @@ class DataGenerator(tf.keras.utils.Sequence):
         self.on_epoch_end()
 
     def __len__(self):
-        """Anzahl der Batches pro Epoche (der letzte darf kleiner sein)."""
+        """Number of batches per epoch (the last one may be smaller)."""
         return int(np.ceil(len(self.indices) / self.batch_size))
 
     def __getitem__(self, index):
-        """Liefert Batch ``index`` als ``(Bilder, Labels)``."""
+        """Returns batch ``index`` as ``(images, labels)``."""
         batch_indices = self.indices[index * self.batch_size:(index + 1) * self.batch_size]
         batch_x = np.array([self.x_data[i] for i in batch_indices])
         batch_y = np.array([self.y_data[i] for i in batch_indices])
         return batch_x, batch_y
 
     def on_epoch_end(self):
-        """Mischt die Reihenfolge neu, falls ``shuffle`` gesetzt ist."""
+        """Reshuffles the order if ``shuffle`` is set."""
         if self.shuffle:
             np.random.shuffle(self.indices)

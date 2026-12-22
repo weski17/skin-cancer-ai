@@ -1,6 +1,6 @@
 {
     "name": "leaky_relu_015",
-    "description": "LeakyReLU mit alpha = 0.15 und dropout 0.3 vor conv und 0.6 vor dense",
+    "description": "LeakyReLU with alpha = 0.15 and dropout 0.3 before conv and 0.6 before dense",
     "architecture": {
         "layers": [
             {

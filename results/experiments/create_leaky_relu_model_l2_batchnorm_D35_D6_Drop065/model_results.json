@@ -1,6 +1,6 @@
 {
     "name": "create_leaky_relu_model_l2_batchnorm_D35_D6_Drop065",
-    "description": "LeakyReLU mit BatchNormalization, L2=1e-4, Dropout 0.35 nach Conv, 0.65 nach Dense",
+    "description": "LeakyReLU with batch normalization, L2=1e-4, dropout 0.35 after conv, 0.65 after dense",
     "architecture": {
         "layers": [
             {

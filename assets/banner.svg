@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="t d">
   <title id="t">Skin Cancer AI</title>
-  <desc id="d">Banner: stilisierte Hautläsion unter einem Dermatoskop, daneben Feature Maps eines CNN und die sieben Klassen von HAM10000. Studienprojekt, kein Medizinprodukt.</desc>
+  <desc id="d">Banner: stylized skin lesion under a dermatoscope, next to it the feature maps of a CNN and the seven classes of HAM10000. Student project, not a medical device.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#101a33"/>
@@ -20,16 +20,16 @@
   <rect x="1" y="1" width="1278" height="358" rx="18" fill="url(#bg)" stroke="#6b72a8" stroke-width="2"/>
   <rect x="1" y="1" width="1278" height="358" rx="18" fill="url(#grid)"/>
 
-  <!-- Titel -->
+  <!-- Title -->
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="64" y="138" font-size="66" font-weight="700" fill="#ffffff">Skin Cancer AI</text>
-    <text x="66" y="190" font-size="22" fill="#d9dcf5">CNNs für dermatoskopische Bilder von Hautläsionen</text>
-    <text x="66" y="226" font-size="19" fill="#9fe3d3">HAM10000  ·  7 Klassen  ·  TensorFlow / Keras</text>
+    <text x="66" y="190" font-size="22" fill="#d9dcf5">CNNs for dermatoscopic images of skin lesions</text>
+    <text x="66" y="226" font-size="19" fill="#9fe3d3">HAM10000  ·  7 classes  ·  TensorFlow / Keras</text>
     <rect x="64" y="258" width="372" height="36" rx="18" fill="none" stroke="#f2a98a" stroke-width="1.5"/>
-    <text x="250" y="282" font-size="16" fill="#ffd2bf" text-anchor="middle">Studienprojekt  ·  kein Medizinprodukt</text>
+    <text x="250" y="282" font-size="16" fill="#ffd2bf" text-anchor="middle">Student project  ·  not a medical device</text>
   </g>
 
-  <!-- Läsion unter der Linse (frei gezeichnet, kein Foto) -->
+  <!-- Lesion under the lens (drawn freehand, not a photo) -->
   <g clip-path="url(#lens)">
     <circle cx="740" cy="180" r="118" fill="url(#skin)"/>
     <path d="M718 112C748 100 790 118 800 146C812 160 806 190 796 208C790 236 756 250 732 240C704 246 676 224 680 196C668 172 682 146 700 138C702 124 708 116 718 112Z" fill="#8a4a47" fill-opacity="0.85"/>
@@ -57,7 +57,7 @@
     </g>
   </g>
 
-  <!-- Sieben Klassen -->
+  <!-- Seven classes -->
   <path d="M1120 180L1158 66M1120 180L1158 104M1120 180L1158 142M1120 180H1158M1120 180L1158 218M1120 180L1158 256M1120 180L1158 294" stroke="#9fe3d3" stroke-opacity="0.45" fill="none"/>
   <g fill="#f2a98a">
     <circle cx="1166" cy="66" r="8"/><circle cx="1166" cy="104" r="8"/><circle cx="1166" cy="142" r="8"/><circle cx="1166" cy="180" r="8"/>

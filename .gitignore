@@ -1,11 +1,11 @@
-# --- Daten und Modelle (nie committen) ---
+# --- data and models (never commit) ---
 *.jpg
 *.jpeg
 *.npy
 *.h5
 *.keras
 
-# --- lokale Ausgaben ---
+# --- local outputs ---
 runs/
 *.log
 data/model_data/train/

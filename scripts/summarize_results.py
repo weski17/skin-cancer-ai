@@ -1,10 +1,9 @@
-"""Fasst alle ``results/experiments/*/model_results.json`` in einer Tabelle zusammen.
+"""Summarizes all ``results/experiments/*/model_results.json`` files in one report.
 
-Die Test-Accuracy stammt aus dem Checkpoint mit der höchsten ``val_accuracy``. Läufe mit
-unterschiedlicher Testgröße benutzen unterschiedliche Datensatzversionen und stehen in
-getrennten Tabellen.
+The test accuracy comes from the checkpoint with the highest ``val_accuracy``. Runs with a
+different test set size use different dataset versions and are listed in separate tables.
 
-Aufruf: ``python3 scripts/summarize_results.py`` (schreibt ``results/summary.md``)
+Usage: ``python3 scripts/summarize_results.py`` (writes ``results/summary.md``)
 """
 
 import json
@@ -13,20 +12,20 @@ import _bootstrap  # noqa: F401
 
 from skin_cancer.paths import RESULTS_DIR
 
-#: Datensatzversionen, erkennbar an der Anzahl der Testbilder.
+#: Dataset versions, recognizable by the number of test images.
 VERSIONS = {
-    4288: "Version 2 (mel, nv, bkl je 4881 Bilder, übrige Klassen 4081)",
-    4291: "Version 1 (4081 Bilder je Klasse)",
+    4288: "version 2 (mel, nv, bkl 4,881 images each, other classes 4,081)",
+    4291: "version 1 (4,081 images per class)",
 }
 
 
 def percent(value):
-    """Anteil als Prozentzahl mit zwei Nachkommastellen und Dezimalkomma."""
-    return f"{100 * value:.2f}".replace(".", ",") + " %"
+    """Share as a percentage with two decimal places."""
+    return f"{100 * value:.2f}%"
 
 
 def load_runs():
-    """Liest alle Ergebnisdateien und zieht die Kennzahlen heraus."""
+    """Reads all result files and extracts the key figures."""
     runs = []
     for path in sorted((RESULTS_DIR / "experiments").glob("*/model_results.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -43,19 +42,19 @@ def load_runs():
 
 
 def to_markdown(runs):
-    """Eine Tabelle je Datensatzversion, absteigend nach Test-Accuracy."""
-    lines = ["# Ergebnisübersicht", "", "Erzeugt mit `python3 scripts/summarize_results.py`. Je Variante ein Lauf."]
+    """One table per dataset version, sorted by test accuracy in descending order."""
+    lines = ["# Results overview", "", "Generated with `python3 scripts/summarize_results.py`. One run per variant."]
     for size, title in VERSIONS.items():
         selected = sorted((r for r in runs if r["test_size"] == size), key=lambda r: -r["test_accuracy"])
         lines += [
             "",
-            f"## Datensatz {title}, {size} Testbilder",
+            f"## Dataset {title}, {size:,} test images",
             "",
-            "| Ordner | Test-Accuracy | Macro-F1 | beste Val-Accuracy | Epochen | Parameter |",
+            "| Folder | Test accuracy | Macro F1 | Best val accuracy | Epochs | Parameters |",
             "|:--|--:|--:|--:|--:|--:|",
         ]
         for r in selected:
-            params = f"{r['parameters']:,}".replace(",", ".")
+            params = f"{r['parameters']:,}"
             lines.append(
                 f"| [`{r['name']}`](experiments/{r['name']}/model_results.json) "
                 f"| {percent(r['test_accuracy'])} | {percent(r['macro_f1'])} "
@@ -65,7 +64,7 @@ def to_markdown(runs):
 
 
 def main():
-    """Schreibt ``results/summary.md`` und gibt die Tabelle aus."""
+    """Writes ``results/summary.md`` and prints the report."""
     report = to_markdown(load_runs())
     (RESULTS_DIR / "summary.md").write_text(report, encoding="utf-8")
     print(report)

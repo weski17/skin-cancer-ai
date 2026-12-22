@@ -1,6 +1,6 @@
 {
     "name": "leaky_relu_model",
-    "description": "LeakyReLU Aktivierung",
+    "description": "LeakyReLU activation",
     "architecture": {
         "layers": [
             {

@@ -1,6 +1,6 @@
 {
     "name": "leaky_relu_010_D3_D7",
-    "description": "LeakyReLU mit alpha = 0.1 und Dropout 0.3 vor Conv-Layern sowie 0.6 vor Dense-Layer",
+    "description": "LeakyReLU with alpha = 0.1 and dropout 0.3 before conv layers and 0.6 before the dense layer",
     "architecture": {
         "layers": [
             {

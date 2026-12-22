@@ -1,4 +1,4 @@
-FROM python:3.10  # Setzt Python 3.10 als Standard
+FROM python:3.10  # Sets Python 3.10 as the default
 
 WORKDIR /app
 COPY requirements.txt .

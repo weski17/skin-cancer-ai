@@ -1,11 +1,11 @@
-"""Trainiert alle Varianten aus ``skin_cancer.models.MODEL_DICT``.
+"""Trains all variants in ``skin_cancer.models.MODEL_DICT``.
 
-Aufruf (aus beliebigem Verzeichnis)::
+Usage (from any directory)::
 
     python scripts/train.py
 
-Voraussetzung sind die ``.npy``-Dateien aus ``scripts/prepare_npy.py``.
-Die Ergebnisse landen in ``runs/<variante>/``.
+Requires the ``.npy`` files produced by ``scripts/prepare_npy.py``.
+The results are written to ``runs/<variant>/``.
 """
 
 import _bootstrap  # noqa: F401

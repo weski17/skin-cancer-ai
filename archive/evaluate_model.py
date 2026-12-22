@@ -7,7 +7,7 @@ from sklearn.metrics import precision_score, recall_score, f1_score, confusion_m
 import itertools
 import shutil
 
-# ==== Basisverzeichnis ====
+# ==== Base directory ====
 BASE_DIR = "/mnt/c/Users/Wael/Desktop/Projekts/skin-cancer-ai/model/logs"
 LOG_DIR = os.path.join(BASE_DIR, "logs")
 MODEL_PATH = os.path.join(BASE_DIR, "model.keras")
@@ -15,12 +15,12 @@ HISTORY_PNG = os.path.join(BASE_DIR, "training_history.png")
 CONFUSION_PNG = os.path.join(BASE_DIR, "confusion_matrix.png")
 CLASS_MAP_PATH = os.path.join(BASE_DIR, "class_mapping.npy")
 
-# ==== Aufräumen ====
+# ==== Clean up ====
 if os.path.exists(BASE_DIR):
     shutil.rmtree(BASE_DIR)
 os.makedirs(LOG_DIR, exist_ok=True)
 
-# ==== Dummy-Daten ====
+# ==== Dummy data ====
 num_classes = 3
 x_train = np.random.rand(500, 32, 32, 3)
 y_train = tf.keras.utils.to_categorical(np.random.randint(0, num_classes, 500), num_classes)
@@ -29,7 +29,7 @@ y_val = tf.keras.utils.to_categorical(np.random.randint(0, num_classes, 100), nu
 x_test = np.random.rand(100, 32, 32, 3)
 y_test = tf.keras.utils.to_categorical(np.random.randint(0, num_classes, 100), num_classes)
 
-# ==== Modell ====
+# ==== Model ====
 model = tf.keras.Sequential([
     tf.keras.layers.Input(shape=(32, 32, 3)),
     tf.keras.layers.Conv2D(16, (3,3), activation='relu'),
@@ -55,26 +55,26 @@ history = model.fit(
     callbacks=[tensorboard_callback]
 )
 training_time = time.time() - start_time
-print(f"✅ Training abgeschlossen in {training_time:.2f} Sekunden")
+print(f"✅ Training finished in {training_time:.2f} seconds")
 
-# ==== Modell speichern ====
+# ==== Save the model ====
 model.save(MODEL_PATH)
-print(f"✅ Modell gespeichert unter: {MODEL_PATH}")
+print(f"✅ Model saved to: {MODEL_PATH}")
 
 # ==== Evaluation ====
 test_loss, test_acc = model.evaluate(x_test, y_test, verbose=0)
-print(f"📊 Test-Accuracy: {test_acc:.4f} | Test-Loss: {test_loss:.4f}")
+print(f"📊 Test accuracy: {test_acc:.4f} | Test loss: {test_loss:.4f}")
 
-# ==== Dummy-Klassen speichern ====
-class_names = np.array(['Klasse A', 'Klasse B', 'Klasse C'])
+# ==== Save dummy classes ====
+class_names = np.array(['Class A', 'Class B', 'Class C'])
 np.save(CLASS_MAP_PATH, class_names)
 
-# ==== Vorhersagen ====
+# ==== Predictions ====
 y_pred = model.predict(x_test, verbose=0)
 y_true = np.argmax(y_test, axis=1)
 y_pred_classes = np.argmax(y_pred, axis=1)
 
-# ==== Globale Metriken ====
+# ==== Global metrics ====
 precision_macro = precision_score(y_true, y_pred_classes, average='macro')
 recall_macro = recall_score(y_true, y_pred_classes, average='macro')
 f1_macro = f1_score(y_true, y_pred_classes, average='macro')
@@ -89,7 +89,7 @@ with file_writer.as_default():
     tf.summary.scalar("Global/F1_macro", f1_macro, step=1)
     tf.summary.scalar("Global/Top_2_Accuracy", top2_acc, step=1)
 
-# ==== Trainingsverlauf speichern & als Bild loggen ====
+# ==== Save the training history & log it as an image ====
 plt.figure(figsize=(12, 5))
 plt.subplot(1, 2, 1)
 plt.plot(history.history['accuracy'], label='Train')
@@ -119,7 +119,7 @@ img = tf.expand_dims(img, 0)
 with file_writer.as_default():
     tf.summary.image("Training History", img, step=1)
 
-# ==== Konfusionsmatrix speichern & loggen ====
+# ==== Save & log the confusion matrix ====
 def plot_confusion_matrix(cm, class_names):
     fig, ax = plt.subplots(figsize=(6, 6))
     plt.imshow(cm, interpolation='nearest', cmap=plt.cm.Blues)
@@ -152,6 +152,6 @@ cm_img = tf.expand_dims(cm_img, 0)
 with file_writer.as_default():
     tf.summary.image("Confusion Matrix", cm_img, step=1)
 
-print("\n✅ Alles erfolgreich gespeichert.")
-print("📁 Verzeichnis:", BASE_DIR)
-print("📊 Starte TensorBoard mit:\n\ntensorboard --logdir=model/logs\n")
+print("\n✅ Everything saved successfully.")
+print("📁 Directory:", BASE_DIR)
+print("📊 Start TensorBoard with:\n\ntensorboard --logdir=model/logs\n")

@@ -1,17 +1,17 @@
-"""Training und Auswertung einer Modellvariante.
+"""Training and evaluation of a model variant.
 
-Ablauf je Eintrag in :data:`skin_cancer.models.MODEL_DICT`:
+Steps for every entry in :data:`skin_cancer.models.MODEL_DICT`:
 
-1. Modell bauen und auf ``train`` trainieren, ``val`` steuert die Callbacks.
-2. Bestes Gewicht (höchste ``val_accuracy``) laden und einmal auf ``test`` auswerten.
-3. Abbildungen (Verlauf, Architektur, Klassenmetriken, Konfusionsmatrix), TensorBoard-Logs
-   und ``model_results.json`` nach ``runs/<name>/`` schreiben.
+1. Build the model and train it on ``train``; ``val`` drives the callbacks.
+2. Load the best weights (highest ``val_accuracy``) and evaluate once on ``test``.
+3. Write figures (history, architecture, class metrics, confusion matrix), TensorBoard logs
+   and ``model_results.json`` to ``runs/<name>/``.
 
-Beachte: ``EarlyStopping`` und ``ReduceLROnPlateau`` beobachten ``val_loss``, der
-Checkpoint dagegen ``val_accuracy``.
+Note: ``EarlyStopping`` and ``ReduceLROnPlateau`` monitor ``val_loss``, whereas the
+checkpoint monitors ``val_accuracy``.
 
-Der Import dieses Moduls konfiguriert GPU, mixed precision und Zufalls-Seeds.
-Eingaben: ``data/model_data/npy_files/`` (siehe ``scripts/prepare_npy.py``).
+Importing this module configures the GPU, mixed precision and random seeds.
+Inputs: ``data/model_data/npy_files/`` (see ``scripts/prepare_npy.py``).
 """
 
 import os
@@ -28,25 +28,25 @@ from skin_cancer.data import DataGenerator
 from skin_cancer.models import MODEL_DICT
 from skin_cancer.paths import NPY_DIR, RUNS_DIR
 
-# GPU-Konfiguration
+# GPU configuration
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 gpus = tf.config.experimental.list_physical_devices('GPU')
 if gpus:
     try:
         tf.config.experimental.set_memory_growth(gpus[0], True)
-        print(f"GPU gefunden: {gpus[0].name}")
+        print(f"GPU found: {gpus[0].name}")
     except RuntimeError as e:
-        print(f"GPU-Konfigurationsfehler: {e}")
+        print(f"GPU configuration error: {e}")
 
-# Mixed Precision aktivieren (vor dem Bau der Modelle)
+# Enable mixed precision (before the models are built)
 tf.keras.mixed_precision.set_global_policy('mixed_float16')
 
-# Seed für Reproduzierbarkeit
+# Seed for reproducibility
 SEED = 42
 np.random.seed(SEED)
 tf.random.set_seed(SEED)
 
-# Globale Konfiguration. Pfade siehe skin_cancer.paths.
+# Global configuration. For paths see skin_cancer.paths.
 DATA_DIR = str(NPY_DIR)
 OUTPUT_DIR = str(RUNS_DIR)
 BATCH_SIZE = 32
@@ -57,14 +57,14 @@ NUM_CLASSES = 7
 
 def train_model(model_key):
     """
-    Trainiert ein einzelnes Modell anhand des Modellschlüssels
+    Trains a single model identified by its model key.
 
-    :param model_key: Schlüssel für das Modell im MODEL_DICT
-    :return: ``(bestes Modell, Ergebnis-Dictionary)`` oder ``None`` bei unbekanntem Schlüssel
+    :param model_key: key of the model in MODEL_DICT
+    :return: ``(best model, result dictionary)``, or ``None`` for an unknown key
     """
     if model_key not in MODEL_DICT:
-        print(f"Fehler: Modell '{model_key}' nicht gefunden!")
-        print(f"Verfügbare Modelle: {', '.join(MODEL_DICT.keys())}")
+        print(f"Error: model '{model_key}' not found!")
+        print(f"Available models: {', '.join(MODEL_DICT.keys())}")
         return
 
     model_info = MODEL_DICT[model_key]
@@ -73,22 +73,22 @@ def train_model(model_key):
     model_fn = model_info["create_fn"]
 
     print(f"\n=== TRAINING: {model_name} ===")
-    print(f"Beschreibung: {model_desc}")
+    print(f"Description: {model_desc}")
     print(f"Start: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 
-    # Erstelle Modellordner
+    # Create the model folder
     model_dir = os.path.join(OUTPUT_DIR, model_name)
     os.makedirs(model_dir, exist_ok=True)
 
-    # Erstelle Visualisierungsordner
+    # Create the visualization folder
     viz_dir = os.path.join(model_dir, "viz")
     os.makedirs(viz_dir, exist_ok=True)
 
-    # Erstelle TensorBoard-Ordner
+    # Create the TensorBoard folder
     tensorboard_dir = os.path.join(model_dir, "tensorboard")
     os.makedirs(tensorboard_dir, exist_ok=True)
 
-    # Erstelle Data Generators
+    # Create the data generators
     train_generator = DataGenerator(
         x_path=os.path.join(DATA_DIR, 'trainX.npy'),
         y_path=os.path.join(DATA_DIR, 'trainY.npy'),
@@ -110,14 +110,14 @@ def train_model(model_key):
         shuffle=False
     )
 
-    print(f"Trainingsdaten: {len(train_generator.indices)} Samples")
-    print(f"Validierungsdaten: {len(val_generator.indices)} Samples")
-    print(f"Testdaten: {len(test_generator.indices)} Samples")
+    print(f"Training data: {len(train_generator.indices)} Samples")
+    print(f"Validation data: {len(val_generator.indices)} Samples")
+    print(f"Test data: {len(test_generator.indices)} Samples")
 
-    # Erstelle Modell
+    # Create the model
     model = model_fn((IMG_SIZE, IMG_SIZE, 3), NUM_CLASSES)
 
-    # Zeige Modellzusammenfassung
+    # Show the model summary
     model.summary()
 
     # Callbacks
@@ -148,7 +148,7 @@ def train_model(model_key):
         )
     ]
 
-    # Training starten
+    # Start training
     start_time = time.time()
 
     history = model.fit(
@@ -159,20 +159,20 @@ def train_model(model_key):
         verbose=1
     )
     training_time = time.time() - start_time
-    print(f"Training abgeschlossen in {training_time:.2f} Sekunden")
+    print(f"Training finished in {training_time:.2f} seconds")
 
-    # Lade bestes Modell
+    # Load the best model
     if os.path.exists(checkpoint_path):
         model = tf.keras.models.load_model(checkpoint_path)
 
-    # Evaluiere auf Testdaten
-    print("Evaluiere Modell auf Testdaten...")
+    # Evaluate on the test data
+    print("Evaluating the model on the test data...")
     test_loss, test_acc = model.evaluate(test_generator, verbose=1)
-    print(f"Test-Accuracy: {test_acc:.4f}")
-    print(f"Test-Loss: {test_loss:.4f}")
+    print(f"Test accuracy: {test_acc:.4f}")
+    print(f"Test loss: {test_loss:.4f}")
 
-    # Erstelle Visualisierungen
-    # 1. Training und Validation Kurven
+    # Create visualizations
+    # 1. Training and validation curves
     plt.figure(figsize=(12, 5))
 
     # Accuracy
@@ -199,7 +199,7 @@ def train_model(model_key):
     plt.savefig(os.path.join(viz_dir, 'training_history.png'), dpi=150)
     plt.close()
 
-    # 2. Modellarchitektur visualisieren
+    # 2. Visualize the model architecture
     try:
         tf.keras.utils.plot_model(
             model,
@@ -210,18 +210,18 @@ def train_model(model_key):
             rankdir='LR',  #  'LR' = Left-Right
             dpi=160
         )
-        print("Modellarchitektur wurde visualisiert!")
+        print("Model architecture visualized!")
     except Exception as e:
-        print(f"Fehler bei der Visualisierung der Modellarchitektur: {e}")
+        print(f"Error while visualizing the model architecture: {e}")
 
-    # Klassenweise Metriken berechnen
-    print("Berechne klassenweise Metriken...")
+    # Compute per-class metrics
+    print("Computing per-class metrics...")
 
-    # Lade Klassenabbildung
+    # Load the class mapping
     class_names = np.load(os.path.join(DATA_DIR, 'class_mapping.npy'), allow_pickle=True)
     idx_to_class = {i: name for i, name in enumerate(class_names)}
 
-    # Vorhersagen für Testdaten
+    # Predictions for the test data
     y_true = []
     y_pred = []
 
@@ -235,18 +235,18 @@ def train_model(model_key):
     y_true = np.array(y_true)
     y_pred = np.array(y_pred)
 
-    # Berechne Precision, Recall, F1-Score
+    # Compute precision, recall, F1 score
     precision, recall, f1, support = precision_recall_fscore_support(y_true, y_pred)
 
-    # Erstelle Klassifikationsbericht
+    # Create the classification report
     class_report = classification_report(y_true, y_pred,
                                          target_names=[idx_to_class[i] for i in range(len(precision))],
                                          output_dict=True)
 
-    # 3. Erstelle Visualisierung für klassenweise Metriken
+    # 3. Create the visualization of the per-class metrics
     class_names_list = [idx_to_class[i] for i in range(len(precision))]
 
-    # Precision, Recall, F1-Score Visualisierung
+    # Precision, recall, F1 score visualization
     plt.figure(figsize=(14, 8))
     x = np.arange(len(class_names_list))
     width = 0.25
@@ -255,9 +255,9 @@ def train_model(model_key):
     plt.bar(x, recall, width, label='Recall')
     plt.bar(x + width, f1, width, label='F1-Score')
 
-    plt.xlabel('Hautläsionsklasse')
+    plt.xlabel('Skin lesion class')
     plt.ylabel('Score')
-    plt.title(f'Klassenweise Metriken - {model_name}')
+    plt.title(f'Per-class metrics - {model_name}')
     plt.xticks(x, class_names_list, rotation=45, ha='right')
     plt.legend()
     plt.grid(True, linestyle='--', alpha=0.7)
@@ -265,12 +265,12 @@ def train_model(model_key):
     plt.savefig(os.path.join(viz_dir, 'class_metrics.png'), dpi=300)
     plt.close()
 
-    # 4. Support-Visualisierung (Anzahl der Testdaten pro Klasse)
+    # 4. Support visualization (number of test samples per class)
     plt.figure(figsize=(12, 6))
     plt.bar(class_names_list, support)
-    plt.xlabel('Hautläsionsklasse')
-    plt.ylabel('Anzahl der Testbilder')
-    plt.title(f'Testdatenverteilung - {model_name}')
+    plt.xlabel('Skin lesion class')
+    plt.ylabel('Number of test images')
+    plt.title(f'Test data distribution - {model_name}')
     plt.xticks(rotation=45, ha='right')
     plt.grid(True, linestyle='--', alpha=0.7)
     plt.tight_layout()
@@ -284,28 +284,28 @@ def train_model(model_key):
                 xticklabels=class_names_list,
                 yticklabels=class_names_list)
 
-    plt.xlabel("Vorhergesagte Klasse")
-    plt.ylabel("Wahre Klasse")
-    plt.title(f"Konfusionsmatrix - {model_name}")
+    plt.xlabel("Predicted class")
+    plt.ylabel("True class")
+    plt.title(f"Confusion matrix - {model_name}")
     plt.tight_layout()
 
     conf_matrix_path = os.path.join(viz_dir, 'confusion_matrix.png')
     plt.savefig(conf_matrix_path, dpi=300)
     plt.close()
-    print(f"Konfusionsmatrix gespeichert unter: {conf_matrix_path}")
+    print(f"Confusion matrix saved to: {conf_matrix_path}")
 
 
-    # Zähle Parameter
+    # Count parameters
     trainable_params = sum(np.prod(w.shape) for w in model.trainable_weights)
     non_trainable_params = sum(np.prod(w.shape) for w in model.non_trainable_weights)
     total_params = trainable_params + non_trainable_params
 
-    print(f"Gesamtparameter: {total_params:,}")
-    print(f"Trainierbare Parameter: {trainable_params:,}")
-    print(f"Nicht-trainierbare Parameter: {non_trainable_params:,}")
+    print(f"Total parameters: {total_params:,}")
+    print(f"Trainable parameters: {trainable_params:,}")
+    print(f"Non-trainable parameters: {non_trainable_params:,}")
 
-    # Modelldetails als JSON speichern
-    # === SICHERER model_details-Block ===
+    # Save the model details as JSON
+    # === SAFE model_details block ===
     layers_info = []
     for layer in model.layers:
         try:
@@ -345,11 +345,11 @@ def train_model(model_key):
             layers_info.append(layer_info)
 
         except Exception as e:
-            print(f"[WARNUNG] Layer '{layer.name}' konnte nicht verarbeitet werden: {e}")
+            print(f"[WARNING] Layer '{layer.name}' could not be processed: {e}")
             layers_info.append({
                 "name": layer.name,
                 "type": layer.__class__.__name__,
-                "info": "Fehler beim Auslesen der Details"
+                "info": "Error while reading the details"
             })
 
     model_details = {
@@ -393,25 +393,25 @@ def train_model(model_key):
         }
     }
 
-    # Speichere alle Modellinformationen
+    # Save all model information
     with open(os.path.join(model_dir, 'model_results.json'), 'w') as f:
         json.dump(model_details, f, indent=4)
 
     return model, model_details
 
 
-# Hauptfunktion
+# Main function
 def main():
-    """Trainiert nacheinander alle Varianten aus ``MODEL_DICT`` und gibt die Gesamtlaufzeit aus."""
-    print(f"Verfügbare Modelle: {', '.join(MODEL_DICT.keys())}")
+    """Trains all variants in ``MODEL_DICT`` one after another and prints the total runtime."""
+    print(f"Available models: {', '.join(MODEL_DICT.keys())}")
 
     start_time = time.time()
 
     for model_to_train in MODEL_DICT.keys():
-        print(f"\n=== Training startet für Modell: {model_to_train} ===\n")
+        print(f"\n=== Starting training for model: {model_to_train} ===\n")
         model, results = train_model(model_to_train)
-    # Gesamtzeit berechnen
+    # Compute the total time
     total_time = time.time() - start_time
     hours, remainder = divmod(total_time, 3600)
     minutes, seconds = divmod(remainder, 60)
-    print(f"\nGesamtlaufzeit für alle Modelle: {int(hours)}h {int(minutes)}m {seconds:.2f}s")
+    print(f"\nTotal runtime for all models: {int(hours)}h {int(minutes)}m {seconds:.2f}s")

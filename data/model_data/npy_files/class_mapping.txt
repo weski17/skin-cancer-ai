@@ -1,4 +1,4 @@
-Zuordnung von Klassenindizes zu Klassenbezeichnungen:
+Mapping of class indices to class names:
 
 Index 0: akiec
 Index 1: bcc
@@ -8,7 +8,7 @@ Index 4: mel
 Index 5: nv
 Index 6: vasc
 
-Für One-Hot-Encoded Labels bedeutet das:
+For one-hot encoded labels this means:
 akiec: [1, 0, 0, 0, 0, 0, 0]
 bcc: [0, 1, 0, 0, 0, 0, 0]
 bkl: [0, 0, 1, 0, 0, 0, 0]

@@ -1,6 +1,6 @@
 {
     "name": "base_model",
-    "description": "Basismodell ohne \u00c4nderungen",
+    "description": "Base model without changes",
     "architecture": {
         "layers": [
             {

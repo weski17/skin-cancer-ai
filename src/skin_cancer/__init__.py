@@ -1,11 +1,11 @@
-"""Hautläsions-Klassifikation auf HAM10000 mit CNNs (Studienprojekt, Hochschule Bielefeld).
+"""Skin lesion classification on HAM10000 with CNNs (student project, Hochschule Bielefeld).
 
-Forschungs- und Lehrcode, **kein Medizinprodukt** und nicht zur Diagnose geeignet.
+Research and teaching code, **not a medical device** and not suitable for diagnosis.
 
-Module:
+Modules:
 
-- :mod:`skin_cancer.paths`  - alle Pfade, relativ zum Repository
-- :mod:`skin_cancer.data`   - Batch-Generator für die ``.npy``-Dateien
-- :mod:`skin_cancer.models` - die CNN-Varianten
-- :mod:`skin_cancer.train`  - Training, Auswertung und Abbildungen
+- :mod:`skin_cancer.paths`  - all paths, relative to the repository
+- :mod:`skin_cancer.data`   - batch generator for the ``.npy`` files
+- :mod:`skin_cancer.models` - the CNN variants
+- :mod:`skin_cancer.train`  - training, evaluation and figures
 """
