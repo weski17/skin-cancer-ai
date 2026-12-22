@@ -11,5 +11,5 @@ original absolute paths.
 | `variant_models.py` | 16 architecture drafts, without saved results |
 | `evaluate_model.py` | TensorBoard trial run with random data. **Caution:** deletes its output folder on start |
 | `docker_setup/` | Docker experiment with a dummy model |
-| `reports/MS1/` | figures for the first milestone (dataset version 1; the split numbers differ from the code by a few images; labels inside the images are in German) |
+| `reports/MS1/` | figures for the first milestone (dataset version 1; the split numbers differ from the code by a few images) |
 | `wsl_commands.txt` | note on how to start under WSL |

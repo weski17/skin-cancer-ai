@@ -43,7 +43,7 @@ scripts/      command-line entry points
 To redraw the figures of saved runs (no TensorFlow needed):
 
 ```bash
-python3 scripts/plot_results.py results/experiments/create_leaky_relu_model_l2_batchnorm_D35_D6_v2 --language de
+python3 scripts/plot_results.py results/experiments/create_leaky_relu_model_l2_batchnorm_D35_D6_v2
 ```
 
 The figures use Cormorant Garamond and DM Sans if the fonts are installed or their TTF files
