@@ -1,0 +1,29 @@
+# Syntax check and report reproducibility (standard library only, no dataset images needed).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Syntax check
+        run: python -m compileall -q src scripts
+      - name: Regenerate reports
+        run: |
+          python scripts/summarize_results.py
+          python scripts/check_leakage.py
+      - name: Reports match the committed files
+        run: git diff --exit-code -- results/
