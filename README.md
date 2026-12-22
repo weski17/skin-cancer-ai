@@ -40,6 +40,13 @@ activation, dropout, batch normalization, L2 weight, kernel size and depth.
   <code>akiec</code> · <code>bcc</code> · <code>bkl</code> · <code>df</code> · <code>mel</code> · <code>nv</code> · <code>vasc</code>
 </p>
 
+<p align="center">
+  <img src="docs/assets/skin-cancer-ai-pipeline.png" alt="Pipeline: HAM10000 images are resized, augmented, split and used for training; results feed the summary and the leakage check" width="100%">
+</p>
+
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 %%{init: {"flowchart": {"curve": "basis"}}}%%
 flowchart TB
@@ -63,6 +70,8 @@ flowchart TB
     class R manual
     class S,L report
 ```
+
+</details>
 
 ---
 
