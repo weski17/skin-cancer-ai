@@ -1,3 +1,21 @@
+"""Erzeugt den balancierten Datensatz aus den HAM10000-Bildern.
+
+Eingabe:  ``data/processed/`` mit ``HAM10000_metadata.csv`` und den Bildern (beliebig tief
+          in Unterordnern). Die Bilder müssen bereits auf 224x224 skaliert sein, dieses
+          Skript skaliert nicht.
+Ausgabe:  ``data/balanced_4081_augmented/<klasse>/`` plus ``<klasse>_labels.csv``.
+
+Zielgröße je Klasse: 4881 für ``mel``, ``nv`` und ``bkl``, sonst 4081. Größere Klassen werden
+zufällig reduziert, kleinere mit Albumentations-Augmentierungen aufgefüllt.
+
+Achtung: Augmentiert wird **vor** der Train/Val/Test-Aufteilung (``prepare_npy.py``).
+Varianten desselben Originals landen deshalb in mehreren Splits, siehe
+``docs/EVALUATION.md``. Die Zufallsauswahl ist nicht geseedet, ein erneuter Lauf
+erzeugt also einen anderen Datensatz.
+
+Aufruf: ``python scripts/augment_dataset.py``
+"""
+
 import os
 import random
 import shutil
@@ -10,6 +28,9 @@ import sys
 import hashlib
 from collections import defaultdict
 
+import _bootstrap  # noqa: F401
+from skin_cancer.paths import DATA_DIR as _DATA_ROOT
+
 # Logging-Konfiguration mit UTF-8 Encoding
 logging.basicConfig(
     level=logging.INFO,
@@ -21,7 +42,7 @@ logging.basicConfig(
 )
 
 # === PARAMETER ===
-BASE_DATA_DIR = r"C:\Users\Wael\Desktop\Projekts\skin-cancer-ai\data"
+BASE_DATA_DIR = str(_DATA_ROOT)
 DATA_DIR = os.path.join(BASE_DATA_DIR, "processed")
 OUTPUT_DIR = os.path.join(BASE_DATA_DIR, "balanced_4081_augmented")
 DEFAULT_TARGET_COUNT = 4081
@@ -32,6 +53,7 @@ METADATA_FILE = os.path.join(DATA_DIR, "HAM10000_metadata.csv")
 
 # === ZIELANZAHL PRO KLASSE BESTIMMEN ===
 def get_target_count(label):
+    """Zielanzahl der Bilder für die Klasse ``label``."""
     return EXTENDED_TARGET_COUNT if label in EXTENDED_CLASSES else DEFAULT_TARGET_COUNT
 
 
@@ -68,6 +90,7 @@ class HashTracker:
     """Tracker für Bild-Hashes zur Sicherstellung der Eindeutigkeit"""
 
     def __init__(self):
+        """Startet mit leerer Hash-Menge."""
         self.hashes = set()
         self.duplicate_count = 0
 
@@ -90,6 +113,11 @@ class HashTracker:
 
 # === AUGMENTIERUNGSPIPES PRO KLASSE ===
 def get_augmentation_pipeline_for_class(class_name):
+    """Albumentations-Pipeline je Klassengruppe.
+
+    Alle Gruppen nutzen Spiegelungen, 90-Grad-Drehungen und eine leichte Skalierung mit
+    Center-Crop; Helligkeit/Kontrast und Weichzeichnen unterscheiden sich je Gruppe.
+    """
     if class_name in ["mel", "nv", "bkl"]:
         return A.Compose([
             A.HorizontalFlip(p=0.5),
@@ -134,6 +162,7 @@ def get_augmentation_pipeline_for_class(class_name):
 
 # Erhöhte Varianz für Nachbereitung
 def get_high_variance_pipeline():
+    """Stärkere Augmentierung als Rückfall, wenn nicht genug eindeutige Bilder entstehen."""
     return A.Compose([
         A.HorizontalFlip(p=0.5),
         A.VerticalFlip(p=0.5),
@@ -304,6 +333,10 @@ for label in df['dx'].unique():
 
 # === FINALE DATENVALIDIERUNG ===
 def validate_dataset(output_dir, get_target_count_fn):
+    """Prüft je Klasse Bildanzahl, CSV-Einträge, fehlende Dateien und exakte Duplikate.
+
+    :return: ``(alles_gültig, Details je Klasse)``
+    """
     logging.info("\n🔍 FINALE DATENVALIDIERUNG:")
     total_valid = True
     class_results = {}

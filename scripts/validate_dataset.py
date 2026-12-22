@@ -1,3 +1,15 @@
+"""Prüft den balancierten Datensatz und die ``.npy``-Dateien auf Vollständigkeit.
+
+Geprüft werden CSV-Struktur, Labels, Bildanzahl, fehlende und zusätzliche Dateien,
+Lesbarkeit der Bilder und die Länge der ``.npy``-Arrays. Exit-Code 0 bei Erfolg, sonst 1.
+
+Achtung: Die Sollwerte stammen aus der ersten Datensatzversion (4081 Bilder für jede
+Klasse). Beim aktuellen Stand mit 4881 Bildern für ``mel``, ``nv`` und ``bkl`` meldet
+das Skript deshalb für diese Klassen einen Fehler.
+
+Aufruf: ``python scripts/validate_dataset.py``
+"""
+
 import os
 import pandas as pd
 import cv2
@@ -5,6 +17,9 @@ import logging
 import sys
 import numpy as np
 from pathlib import Path
+
+import _bootstrap  # noqa: F401
+from skin_cancer.paths import DATA_DIR as _DATA_ROOT
 
 # Logging-Konfiguration
 logging.basicConfig(
@@ -17,7 +32,7 @@ logging.basicConfig(
 )
 
 # === PARAMETER ===
-BASE_DATA_DIR = r"C:\Users\Wael\Desktop\Projekts\skin-cancer-ai\data"
+BASE_DATA_DIR = str(_DATA_ROOT)
 DATASET_DIR = os.path.join(BASE_DATA_DIR, "balanced_4081_augmented")
 EXPECTED_COUNT = 4081  # Erwartete Anzahl von Bildern pro Klasse
 
@@ -135,6 +150,7 @@ def validate_class_directory(class_dir, class_name):
 
 
 def main():
+    """Validiert alle Klassenordner und meldet fehlende oder unerwartete Klassen."""
     logging.info(f"Start der Datensatzvalidierung: {DATASET_DIR}")
 
     if not os.path.exists(DATASET_DIR):
@@ -178,6 +194,11 @@ def main():
 
 
 def validate_npy_data(npy_dir, expected_total=None):
+    """Prüft, ob alle ``.npy``-Dateien existieren und X und Y je Split gleich lang sind.
+
+    :param npy_dir: Ordner mit den ``.npy``-Dateien
+    :param expected_total: erwartete Gesamtzahl, nur für die Prozentausgabe
+    """
     logging.info(f"\n=== Prüfe NPY-Dateien im Verzeichnis: {npy_dir} ===")
     required_files = ['trainX.npy', 'trainY.npy', 'valX.npy', 'valY.npy', 'testX.npy', 'testY.npy']
     all_ok = True
