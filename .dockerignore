@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+__pycache__
+*.py[cod]
+Dockerfile
+.dockerignore
+archive
+docs
+runs
+*.egg-info
+data/model_data/npy_files
