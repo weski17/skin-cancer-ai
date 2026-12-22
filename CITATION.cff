@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Skin Cancer AI: CNNs for dermatoscopic images of skin lesions"
+type: software
+authors:
+  - family-names: Eskeif
+    given-names: Wael
+repository-code: "https://github.com/weski17/skin-cancer-ai"
+license: MIT
+version: 0.1.0
+keywords:
+  - convolutional neural network
+  - skin lesion classification
+  - dermatoscopy
+  - HAM10000
+  - data leakage
