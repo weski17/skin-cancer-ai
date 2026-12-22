@@ -9,7 +9,6 @@ The results are written to ``runs/<variant>/``.
 """
 
 import _bootstrap  # noqa: F401
-
 from skin_cancer.train import main
 
 if __name__ == "__main__":

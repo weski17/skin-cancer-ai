@@ -19,21 +19,20 @@ described in ``docs/EVALUATION.md`` and can be recomputed with ``check_leakage.p
 Usage: ``python scripts/prepare_npy.py``
 """
 
+import logging
 import os
+import random
+import shutil
+
+import cv2
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import cv2
-import random
-import matplotlib.pyplot as plt
 from sklearn.preprocessing import OneHotEncoder
-import logging
-from pathlib import Path
-import shutil
 
 import _bootstrap  # noqa: F401
 from skin_cancer.paths import DATA_DIR as _DATA_ROOT
 
-# Set up the logger
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s: %(message)s',
@@ -51,11 +50,11 @@ TRAIN_RATIO = 0.7  # 70%
 VAL_RATIO = 0.15   # 15%
 TEST_RATIO = 0.15  # 15%
 
-# For non-extended classes (4081 images per class)
+# Split sizes of the non-extended classes (4081 images per class)
 IMAGES_PER_CLASS = 4081
-TRAIN_IMAGES = int(IMAGES_PER_CLASS * TRAIN_RATIO)  # approx. 2857 per class
-VAL_IMAGES = int(IMAGES_PER_CLASS * VAL_RATIO)        # approx. 612 per class
-TEST_IMAGES = IMAGES_PER_CLASS - TRAIN_IMAGES - VAL_IMAGES  # approx. 612 per class
+TRAIN_IMAGES = int(IMAGES_PER_CLASS * TRAIN_RATIO)  # 2856 per class
+VAL_IMAGES = int(IMAGES_PER_CLASS * VAL_RATIO)  # 612 per class
+TEST_IMAGES = IMAGES_PER_CLASS - TRAIN_IMAGES - VAL_IMAGES  # 613 per class
 
 # Known classes
 CLASSES = ['akiec', 'bcc', 'bkl', 'df', 'mel', 'nv', 'vasc']
@@ -65,47 +64,44 @@ RANDOM_SEED = 42
 random.seed(RANDOM_SEED)
 np.random.seed(RANDOM_SEED)
 
-def get_split_counts(class_name):
-    """
-    Returns the target counts per class.
-    For the classes 'mel', 'nv' and 'bkl', an extra 800 images in the training set are taken into account.
-    That means:
-      - For 'mel', 'nv', 'bkl': total = 4081 + 800 = 4881,
-          train = 2857 + 800 = 3657, val = 612, test = 612.
-      - For all other classes: total = 4081, train = 2857, val = 612, test = 612.
+
+def get_split_counts(class_name: str) -> tuple[int, int, int, int]:
+    """Returns the target counts of a class as ``(total, train, val, test)``.
+
+    ``mel``, ``nv`` and ``bkl`` have 800 extra images, all of them in the training set:
+    4881 = 3657 train + 612 val + 612 test. All other classes have
+    4081 = 2856 train + 612 val + 613 test.
     """
     if class_name in ['mel', 'nv', 'bkl']:
         total = 4081 + 800  # 4881 images in total
-        train = 2857 + 800  # 3657 images in the train set
+        train = 2857 + 800  # 3657 images in the training set
         val = 612
         test = 612
     else:
-        total = IMAGES_PER_CLASS  # 4081 images
-        train = TRAIN_IMAGES     # approx. 2857
-        val = VAL_IMAGES         # approx. 612
-        test = TEST_IMAGES       # approx. 612
+        total = IMAGES_PER_CLASS
+        train = TRAIN_IMAGES
+        val = VAL_IMAGES
+        test = TEST_IMAGES
     return total, train, val, test
 
-def create_directories():
+
+def create_directories() -> None:
     """Creates the required directories."""
-    # Main output directory
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-    # Directory for NPY files
     os.makedirs(NPY_DIR, exist_ok=True)
 
-    # Directories for train/val/test
     dirs = ['train', 'validate', 'test']
     for dir_name in dirs:
         os.makedirs(os.path.join(OUTPUT_DIR, dir_name), exist_ok=True)
-        # Subdirectories for every class
         for class_name in CLASSES:
             os.makedirs(os.path.join(OUTPUT_DIR, dir_name, class_name), exist_ok=True)
 
     logger.info(f"Directories created in {OUTPUT_DIR}")
 
-def load_and_normalize_image(img_path):
-    """Loads an image and normalizes it to values between 0 and 1 (RGB)."""
+
+def load_and_normalize_image(img_path: str) -> np.ndarray:
+    """Loads an RGB image scaled to [0, 1]; returns a black image if loading fails."""
     try:
         img = cv2.imread(img_path)
         if img is None:
@@ -118,11 +114,11 @@ def load_and_normalize_image(img_path):
         logger.error(f"Error while loading image {img_path}: {e}")
         return np.zeros((224, 224, 3), dtype=np.float32)
 
-def load_and_split_data():
+
+def load_and_split_data() -> dict:
     """Loads all images and splits them into train/val/test."""
     logger.info("Starting to load and split the data...")
 
-    # Arrays for images and labels per set
     train_images = []
     train_labels = []
     val_images = []
@@ -138,13 +134,10 @@ def load_and_split_data():
         encoder = OneHotEncoder(sparse=False, categories=[range(len(CLASSES))])
     encoder.fit(np.array(list(range(len(CLASSES)))).reshape(-1, 1))
 
-    # Track the copied files
     copied_files = {'train': 0, 'validate': 0, 'test': 0}
 
-    # Load and split the images of every class
     for class_idx, class_name in enumerate(CLASSES):
         logger.info(f"Processing class: {class_name}")
-        # Load the CSV file with image names and labels
         csv_path = os.path.join(INPUT_DIR, f"{class_name}_labels.csv")
         class_dir = os.path.join(INPUT_DIR, class_name)
         df = pd.read_csv(csv_path)
@@ -153,16 +146,17 @@ def load_and_split_data():
         random.seed(RANDOM_SEED + class_idx)
         random.shuffle(image_names)
 
-        # Target counts per class
         total_images, train_count, val_count, test_count = get_split_counts(class_name)
-        logger.info(f"  - Target: Total={total_images}, Train={train_count}, Val={val_count}, Test={test_count}")
+        logger.info(f"  - Target: Total={total_images}, Train={train_count}, "
+                    f"Val={val_count}, Test={test_count}")
 
-        # Split into train/val/test
         train_names = image_names[:train_count]
         val_names = image_names[train_count:train_count + val_count]
-        test_names = image_names[train_count + val_count: train_count + val_count + test_count]
+        test_names = image_names[train_count + val_count:
+                                 train_count + val_count + test_count]
 
-        logger.info(f"  - Split: Train={len(train_names)}, Val={len(val_names)}, Test={len(test_names)}")
+        logger.info(f"  - Split: Train={len(train_names)}, Val={len(val_names)}, "
+                    f"Test={len(test_names)}")
 
         # One-hot label for the current class
         one_hot_label = encoder.transform([[class_idx]])[0]
@@ -195,7 +189,6 @@ def load_and_split_data():
             shutil.copy(img_path, dest_path)
             copied_files['test'] += 1
 
-    # Convert to NumPy arrays
     train_X = np.array(train_images)
     train_y = np.array(train_labels)
     val_X = np.array(val_images)
@@ -207,7 +200,8 @@ def load_and_split_data():
     logger.info(f"  - Train X: {train_X.shape}, Train y: {train_y.shape}")
     logger.info(f"  - Val X: {val_X.shape}, Val y: {val_y.shape}")
     logger.info(f"  - Test X: {test_X.shape}, Test y: {test_y.shape}")
-    logger.info(f"Copied files: Train={copied_files['train']}, Validate={copied_files['validate']}, Test={copied_files['test']}")
+    logger.info(f"Copied files: Train={copied_files['train']}, "
+                f"Validate={copied_files['validate']}, Test={copied_files['test']}")
 
     return {
         'train_X': train_X,
@@ -219,7 +213,8 @@ def load_and_split_data():
         'class_mapping': CLASSES
     }
 
-def save_as_npy(data_dict):
+
+def save_as_npy(data_dict: dict) -> None:
     """Saves the data as NPY files."""
     logger.info("Saving the data as NPY files...")
     np.save(os.path.join(NPY_DIR, 'trainX.npy'), data_dict['train_X'])
@@ -240,12 +235,14 @@ def save_as_npy(data_dict):
             one_hot[idx] = '1'
             f.write(f"{cls}: [{', '.join(one_hot)}]\n")
     logger.info(f"NPY files saved to {NPY_DIR}")
-    for file_name in ['trainX.npy', 'trainY.npy', 'valX.npy', 'valY.npy', 'testX.npy', 'testY.npy', 'class_mapping.npy']:
+    for file_name in ['trainX.npy', 'trainY.npy', 'valX.npy', 'valY.npy', 'testX.npy',
+                      'testY.npy', 'class_mapping.npy']:
         file_path = os.path.join(NPY_DIR, file_name)
         file_size = os.path.getsize(file_path) / (1024 * 1024)
         logger.info(f"  - {file_name}: {file_size:.2f} MB")
 
-def validate_data(data_dict):
+
+def validate_data(data_dict: dict) -> None:
     """Checks whether the data was split correctly."""
     logger.info("Validating the data split...")
     train_samples = data_dict['train_X'].shape[0]
@@ -274,8 +271,9 @@ def validate_data(data_dict):
     else:
         logger.info("Normalization is correctly in the range [0,1]")
 
-def display_random_samples(data_dict):
-    """Displays random examples from the dataset."""
+
+def display_random_samples(data_dict: dict) -> None:
+    """Saves and shows one random example from each of two random splits."""
     logger.info("Showing random examples...")
     sets = ['train', 'val', 'test']
     chosen_sets = random.sample(sets, 2)
@@ -304,7 +302,8 @@ def display_random_samples(data_dict):
     plt.tight_layout()
     plt.show()
 
-def verify_directory_structure():
+
+def verify_directory_structure() -> bool:
     """Checks whether the directory structure was created correctly."""
     logger.info("Checking the directory structure...")
     all_valid = True
@@ -321,10 +320,13 @@ def verify_directory_structure():
                 logger.error(f"Class directory {class_dir} is missing!")
                 all_valid = False
                 continue
-            image_files = [f for f in os.listdir(class_dir) if f.lower().endswith(('.jpg', '.jpeg', '.png'))]
-            expected = TRAIN_IMAGES if dir_name == 'train' else VAL_IMAGES if dir_name == 'validate' else TEST_IMAGES
+            image_files = [f for f in os.listdir(class_dir)
+                           if f.lower().endswith(('.jpg', '.jpeg', '.png'))]
+            expected = (TRAIN_IMAGES if dir_name == 'train'
+                        else VAL_IMAGES if dir_name == 'validate' else TEST_IMAGES)
             if len(image_files) != expected:
-                logger.error(f"{dir_name}/{class_name}: found {len(image_files)} images, expected {expected}!")
+                logger.error(f"{dir_name}/{class_name}: found {len(image_files)} images, "
+                             f"expected {expected}!")
                 all_valid = False
             else:
                 logger.info(f"{dir_name}/{class_name}: {len(image_files)} images ✓")
@@ -334,7 +336,8 @@ def verify_directory_structure():
         logger.error(f"NPY directory {NPY_DIR} does not exist!")
         all_valid = False
     else:
-        required_files = ['trainX.npy', 'trainY.npy', 'valX.npy', 'valY.npy', 'testX.npy', 'testY.npy', 'class_mapping.npy']
+        required_files = ['trainX.npy', 'trainY.npy', 'valX.npy', 'valY.npy', 'testX.npy',
+                          'testY.npy', 'class_mapping.npy']
         for file_name in required_files:
             file_path = os.path.join(NPY_DIR, file_name)
             if not os.path.exists(file_path):
@@ -349,8 +352,9 @@ def verify_directory_structure():
         logger.error("Problems found in the directory structure! ✗")
     return all_valid
 
-def main():
-    """Main function."""
+
+def main() -> None:
+    """Splits the dataset, saves the ``.npy`` files and checks the result."""
     logger.info("=====================================================")
     logger.info("STARTING DATA PREPARATION")
     logger.info("=====================================================")
@@ -366,7 +370,8 @@ def main():
         logger.info("=====================================================")
         logger.info(f"NPY files: {NPY_DIR}")
         logger.info(f"Structured directories: {OUTPUT_DIR}")
-        logger.info(f"Train: {TRAIN_IMAGES} images per class (for non-extended classes) and 2857+800 for extended classes")
+        logger.info(f"Train: {TRAIN_IMAGES} images per class (for non-extended classes) "
+                    f"and 2857+800 for extended classes")
         logger.info(f"Validate: {VAL_IMAGES} images per class")
         logger.info(f"Test: {TEST_IMAGES} images per class")
         logger.info(f"Total number of classes: {len(CLASSES)}")
@@ -376,6 +381,7 @@ def main():
         logger.error("=====================================================")
         logger.error("ERROR IN DATA PREPARATION! ✗")
         logger.error("=====================================================")
+
 
 if __name__ == "__main__":
     main()

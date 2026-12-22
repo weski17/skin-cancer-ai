@@ -14,15 +14,18 @@ Importing this module configures the GPU, mixed precision and random seeds.
 Inputs: ``data/model_data/npy_files/`` (see ``scripts/prepare_npy.py``).
 """
 
+import json
 import os
 import time
-import tensorflow as tf
-import numpy as np
-import matplotlib.pyplot as plt
 from datetime import datetime
-from sklearn.metrics import classification_report, precision_recall_fscore_support,confusion_matrix
-import json
+from typing import Optional
+
+import matplotlib.pyplot as plt
+import numpy as np
 import seaborn as sns
+import tensorflow as tf
+from sklearn.metrics import (classification_report, confusion_matrix,
+                             precision_recall_fscore_support)
 
 from skin_cancer.data import DataGenerator
 from skin_cancer.models import MODEL_DICT
@@ -55,9 +58,8 @@ IMG_SIZE = 224
 NUM_CLASSES = 7
 
 
-def train_model(model_key):
-    """
-    Trains a single model identified by its model key.
+def train_model(model_key: str) -> Optional[tuple[tf.keras.Model, dict]]:
+    """Trains a single model identified by its model key.
 
     :param model_key: key of the model in MODEL_DICT
     :return: ``(best model, result dictionary)``, or ``None`` for an unknown key
@@ -76,19 +78,15 @@ def train_model(model_key):
     print(f"Description: {model_desc}")
     print(f"Start: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 
-    # Create the model folder
     model_dir = os.path.join(OUTPUT_DIR, model_name)
     os.makedirs(model_dir, exist_ok=True)
 
-    # Create the visualization folder
     viz_dir = os.path.join(model_dir, "viz")
     os.makedirs(viz_dir, exist_ok=True)
 
-    # Create the TensorBoard folder
     tensorboard_dir = os.path.join(model_dir, "tensorboard")
     os.makedirs(tensorboard_dir, exist_ok=True)
 
-    # Create the data generators
     train_generator = DataGenerator(
         x_path=os.path.join(DATA_DIR, 'trainX.npy'),
         y_path=os.path.join(DATA_DIR, 'trainY.npy'),
@@ -114,13 +112,10 @@ def train_model(model_key):
     print(f"Validation data: {len(val_generator.indices)} Samples")
     print(f"Test data: {len(test_generator.indices)} Samples")
 
-    # Create the model
     model = model_fn((IMG_SIZE, IMG_SIZE, 3), NUM_CLASSES)
 
-    # Show the model summary
     model.summary()
 
-    # Callbacks
     checkpoint_path = os.path.join(model_dir, 'best_model.h5')
     callbacks = [
         tf.keras.callbacks.ModelCheckpoint(
@@ -148,7 +143,6 @@ def train_model(model_key):
         )
     ]
 
-    # Start training
     start_time = time.time()
 
     history = model.fit(
@@ -207,7 +201,7 @@ def train_model(model_key):
             show_shapes=True,
             show_dtype=False,
             show_layer_names=True,
-            rankdir='LR',  #  'LR' = Left-Right
+            rankdir='LR',  # Left to right
             dpi=160
         )
         print("Model architecture visualized!")
@@ -239,9 +233,10 @@ def train_model(model_key):
     precision, recall, f1, support = precision_recall_fscore_support(y_true, y_pred)
 
     # Create the classification report
-    class_report = classification_report(y_true, y_pred,
-                                         target_names=[idx_to_class[i] for i in range(len(precision))],
-                                         output_dict=True)
+    class_report = classification_report(
+        y_true, y_pred,
+        target_names=[idx_to_class[i] for i in range(len(precision))],
+        output_dict=True)
 
     # 3. Create the visualization of the per-class metrics
     class_names_list = [idx_to_class[i] for i in range(len(precision))]
@@ -277,6 +272,7 @@ def train_model(model_key):
     plt.savefig(os.path.join(viz_dir, 'class_distribution.png'), dpi=300)
     plt.close()
 
+    # 5. Confusion matrix
     cm = confusion_matrix(y_true, y_pred)
 
     plt.figure(figsize=(10, 8))
@@ -294,7 +290,6 @@ def train_model(model_key):
     plt.close()
     print(f"Confusion matrix saved to: {conf_matrix_path}")
 
-
     # Count parameters
     trainable_params = sum(np.prod(w.shape) for w in model.trainable_weights)
     non_trainable_params = sum(np.prod(w.shape) for w in model.non_trainable_weights)
@@ -304,16 +299,17 @@ def train_model(model_key):
     print(f"Trainable parameters: {trainable_params:,}")
     print(f"Non-trainable parameters: {non_trainable_params:,}")
 
-    # Save the model details as JSON
-    # === SAFE model_details block ===
+    # Collect layer details; a layer that cannot be read must not abort the run
     layers_info = []
     for layer in model.layers:
         try:
             layer_info = {
                 "name": layer.name,
                 "type": layer.__class__.__name__,
-                "input_shape": str(layer.input.shape) if hasattr(layer, "input") else "N/A",
-                "output_shape": str(layer.output.shape) if hasattr(layer, "output") else "N/A",
+                "input_shape": (str(layer.input.shape)
+                                if hasattr(layer, "input") else "N/A"),
+                "output_shape": (str(layer.output.shape)
+                                 if hasattr(layer, "output") else "N/A"),
             }
 
             if isinstance(layer, tf.keras.layers.Conv2D):
@@ -400,8 +396,7 @@ def train_model(model_key):
     return model, model_details
 
 
-# Main function
-def main():
+def main() -> None:
     """Trains all variants in ``MODEL_DICT`` one after another and prints the total runtime."""
     print(f"Available models: {', '.join(MODEL_DICT.keys())}")
 
@@ -410,7 +405,7 @@ def main():
     for model_to_train in MODEL_DICT.keys():
         print(f"\n=== Starting training for model: {model_to_train} ===\n")
         model, results = train_model(model_to_train)
-    # Compute the total time
+
     total_time = time.time() - start_time
     hours, remainder = divmod(total_time, 3600)
     minutes, seconds = divmod(remainder, 60)

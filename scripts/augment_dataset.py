@@ -16,22 +16,22 @@ different dataset.
 Usage: ``python scripts/augment_dataset.py``
 """
 
+import hashlib
+import logging
 import os
 import random
 import shutil
-import pandas as pd
-import numpy as np
-import cv2
-import albumentations as A
-import logging
 import sys
-import hashlib
-from collections import defaultdict
+from typing import Callable, Optional
+
+import albumentations as A
+import cv2
+import pandas as pd
 
 import _bootstrap  # noqa: F401
 from skin_cancer.paths import DATA_DIR as _DATA_ROOT
 
-# Logging configuration with UTF-8 encoding
+# Log to the console and to a UTF-8 file
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s: %(message)s',
@@ -41,7 +41,7 @@ logging.basicConfig(
     ]
 )
 
-# === PARAMETER ===
+# === PARAMETERS ===
 BASE_DATA_DIR = str(_DATA_ROOT)
 DATA_DIR = os.path.join(BASE_DATA_DIR, "processed")
 OUTPUT_DIR = os.path.join(BASE_DATA_DIR, "balanced_4081_augmented")
@@ -51,14 +51,12 @@ EXTENDED_TARGET_COUNT = 4881
 METADATA_FILE = os.path.join(DATA_DIR, "HAM10000_metadata.csv")
 
 
-# === DETERMINE THE TARGET COUNT PER CLASS ===
-def get_target_count(label):
+def get_target_count(label: str) -> int:
     """Target number of images for the class ``label``."""
     return EXTENDED_TARGET_COUNT if label in EXTENDED_CLASSES else DEFAULT_TARGET_COUNT
 
 
-# === DEBUGGING FUNCTIONS ===
-def get_full_image_path(image_id):
+def get_full_image_path(image_id: str) -> Optional[str]:
     """Searches for an image recursively in all subfolders."""
     for root, dirs, files in os.walk(DATA_DIR):
         possible_file_names = [
@@ -76,25 +74,24 @@ def get_full_image_path(image_id):
 
 
 # === UNIQUENESS CHECK ===
-def compute_image_hash(image):
+def compute_image_hash(image) -> str:
     """Computes a hash of an image to detect duplicates."""
-    # Reduce the size for faster processing and robustness
+    # Downscale for faster hashing
     resized = cv2.resize(image, (32, 32))
-    # Convert to grayscale for better hash stability
     gray = cv2.cvtColor(resized, cv2.COLOR_RGB2GRAY) if len(image.shape) == 3 else resized
-    # Use a perceptual hash
+    # MD5 of the grayscale pixels: finds identical thumbnails, not a perceptual hash
     return hashlib.md5(gray.tobytes()).hexdigest()
 
 
 class HashTracker:
     """Tracks image hashes to ensure uniqueness."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Starts with an empty set of hashes."""
         self.hashes = set()
         self.duplicate_count = 0
 
-    def is_unique(self, image):
+    def is_unique(self, image) -> bool:
         """Checks, based on its hash, whether an image is unique."""
         img_hash = compute_image_hash(image)
         if img_hash in self.hashes:
@@ -103,7 +100,7 @@ class HashTracker:
         self.hashes.add(img_hash)
         return True
 
-    def get_stats(self):
+    def get_stats(self) -> dict[str, int]:
         """Returns statistics."""
         return {
             "unique_images": len(self.hashes),
@@ -112,11 +109,12 @@ class HashTracker:
 
 
 # === AUGMENTATION PIPELINES PER CLASS ===
-def get_augmentation_pipeline_for_class(class_name):
+def get_augmentation_pipeline_for_class(class_name: str) -> A.Compose:
     """Albumentations pipeline per class group.
 
-    All groups use flips, 90-degree rotations and a slight scaling with center crop;
-    brightness/contrast and blurring differ between the groups.
+    The three known class groups use flips, 90-degree rotations and a slight scaling with
+    center crop; brightness/contrast and blurring differ between the groups. Any other class
+    is only flipped horizontally.
     """
     if class_name in ["mel", "nv", "bkl"]:
         return A.Compose([
@@ -127,8 +125,8 @@ def get_augmentation_pipeline_for_class(class_name):
             A.MotionBlur(blur_limit=1, p=0.2),
             A.GaussianBlur(blur_limit=1, p=0.2),
             A.Compose([
-                A.RandomScale(scale_limit=(0, 0.03), p=0.2),  # Enlarges the image by up to 7%
-                A.CenterCrop(height=224, width=224, p=1.0)  # Then crops a 224x224 patch from the center
+                A.RandomScale(scale_limit=(0, 0.03), p=0.2),  # Enlarges by up to 3%
+                A.CenterCrop(height=224, width=224, p=1.0)  # Center crop to 224x224
             ], p=0.2)
         ])
     elif class_name in ["akiec", "bcc"]:
@@ -140,8 +138,8 @@ def get_augmentation_pipeline_for_class(class_name):
             A.MotionBlur(blur_limit=1, p=0.2),
             A.GaussianBlur(blur_limit=1, p=0.3),
             A.Compose([
-                A.RandomScale(scale_limit=(0, 0.02), p=0.2),  # Enlarges the image by up to 7%
-                A.CenterCrop(height=224, width=224, p=1.0)  # Then crops a 224x224 patch from the center
+                A.RandomScale(scale_limit=(0, 0.02), p=0.2),  # Enlarges by up to 2%
+                A.CenterCrop(height=224, width=224, p=1.0)  # Center crop to 224x224
             ], p=0.2)
         ])
     elif class_name in ["df", "vasc"]:
@@ -152,16 +150,15 @@ def get_augmentation_pipeline_for_class(class_name):
             A.RandomBrightnessContrast(brightness_limit=0.1, contrast_limit=0.2, p=0.4),
             A.GaussianBlur(blur_limit=0, p=0.3),
             A.Compose([
-                A.RandomScale(scale_limit=(0, 0.03), p=0.5),  # Enlarges the image by up to 7%
-                A.CenterCrop(height=224, width=224, p=1.0)  # Then crops a 224x224 patch from the center
+                A.RandomScale(scale_limit=(0, 0.03), p=0.5),  # Enlarges by up to 3%
+                A.CenterCrop(height=224, width=224, p=1.0)  # Center crop to 224x224
             ], p=0.2)
         ])
     else:
         return A.Compose([A.HorizontalFlip(p=1.0)])
 
 
-# Higher variance for post-processing
-def get_high_variance_pipeline():
+def get_high_variance_pipeline() -> A.Compose:
     """Stronger augmentation as a fallback if not enough unique images are produced."""
     return A.Compose([
         A.HorizontalFlip(p=0.5),
@@ -170,7 +167,6 @@ def get_high_variance_pipeline():
         A.GaussianBlur(blur_limit=1, p=0.3),
         A.ShiftScaleRotate(shift_limit=0.15, scale_limit=0.15, rotate_limit=30, p=0.8),
         A.RandomBrightnessContrast(brightness_limit=0.3, contrast_limit=0.3, p=0.7),
-
     ])
 
 
@@ -182,7 +178,7 @@ except Exception as e:
     logging.error(f"Error while loading the metadata: {e}")
     raise
 
-# Path generation with debugging
+# Resolve the image paths
 df['path'] = df['image_id'].apply(get_full_image_path)
 
 # Check for invalid paths
@@ -288,11 +284,13 @@ for label in df['dx'].unique():
         # Report on duplicates
         hash_stats = hash_tracker.get_stats()
         logging.info(
-            f"Uniqueness report for {label}: {hash_stats['unique_images']} unique images, {hash_stats['duplicate_count']} duplicates detected")
+            f"Uniqueness report for {label}: {hash_stats['unique_images']} unique images, "
+            f"{hash_stats['duplicate_count']} duplicates detected")
 
         if len(final_records) < TARGET_COUNT:
             logging.warning(
-                f"Could not create enough unique images for {label}. Required: {TARGET_COUNT}, created: {len(final_records)}")
+                f"Could not create enough unique images for {label}. "
+                f"Required: {TARGET_COUNT}, created: {len(final_records)}")
             logging.info("Trying a final augmentation with higher variance...")
             high_variance_pipeline = get_high_variance_pipeline()
             still_needed = TARGET_COUNT - len(final_records)
@@ -332,7 +330,9 @@ for label in df['dx'].unique():
 
 
 # === FINAL DATA VALIDATION ===
-def validate_dataset(output_dir, get_target_count_fn):
+def validate_dataset(
+        output_dir: str, get_target_count_fn: Callable[[str], int]
+) -> tuple[bool, dict]:
     """Checks image count, CSV entries, missing files and exact duplicates per class.
 
     :return: ``(all_valid, details per class)``
@@ -347,7 +347,8 @@ def validate_dataset(output_dir, get_target_count_fn):
         if not os.path.isdir(label_path):
             continue
 
-        image_files = [f for f in os.listdir(label_path) if f.lower().endswith(('.jpg', '.jpeg', '.png'))]
+        image_files = [f for f in os.listdir(label_path)
+                       if f.lower().endswith(('.jpg', '.jpeg', '.png'))]
         csv_file = os.path.join(output_dir, f"{label}_labels.csv")
         target_count = get_target_count_fn(label)
 
@@ -366,7 +367,8 @@ def validate_dataset(output_dir, get_target_count_fn):
 
         images_valid = len(image_files) == target_count
         if not images_valid:
-            logging.error(f"{label}: wrong number of images. Expected: {target_count}, found: {len(image_files)}")
+            logging.error(f"{label}: wrong number of images. "
+                          f"Expected: {target_count}, found: {len(image_files)}")
             total_valid = False
         else:
             logging.info(f"{label}: {len(image_files)} images correct")
@@ -377,12 +379,15 @@ def validate_dataset(output_dir, get_target_count_fn):
             df_csv = pd.read_csv(csv_file)
             csv_count = len(df_csv)
             if csv_count != target_count:
-                logging.error(f"{label}: CSV entries do not match. Expected: {target_count}, found: {csv_count}")
+                logging.error(f"{label}: CSV entries do not match. "
+                              f"Expected: {target_count}, found: {csv_count}")
                 total_valid = False
                 csv_valid = False
-            missing_images = [img for img in df_csv['image_name'] if not os.path.exists(os.path.join(label_path, img))]
+            missing_images = [img for img in df_csv['image_name']
+                              if not os.path.exists(os.path.join(label_path, img))]
             if missing_images:
-                logging.error(f"{label}: {len(missing_images)} images are missing from the directory")
+                logging.error(
+                    f"{label}: {len(missing_images)} images are missing from the directory")
                 total_valid = False
                 csv_valid = False
                 if len(missing_images) <= 10:
@@ -414,8 +419,13 @@ def validate_dataset(output_dir, get_target_count_fn):
         class_results[label] = images_valid and csv_valid and not duplicate_found
         validation_details[label] = {
             "valid": class_results[label],
-            "problem": "none" if class_results[
-                label] else "duplicates" if duplicate_found else "missing_images" if missing_images else "count_mismatch" if not images_valid or not csv_valid else "unknown",
+            "problem": (
+                "none" if class_results[label]
+                else "duplicates" if duplicate_found
+                else "missing_images" if missing_images
+                else "count_mismatch" if not images_valid or not csv_valid
+                else "unknown"
+            ),
             "images_count": len(image_files),
             "csv_count": csv_count,
             "missing_images": missing_images
@@ -431,8 +441,16 @@ def validate_dataset(output_dir, get_target_count_fn):
     return total_valid, validation_details
 
 
-def fix_missing_images(label, details, original_images, get_target_count_fn):
-    """Creates missing images for a class."""
+def fix_missing_images(
+        label: str,
+        details: dict,
+        original_images: dict[str, list[str]],
+        get_target_count_fn: Callable[[str], int],
+) -> bool:
+    """Creates missing images for a class.
+
+    :return: ``True`` if the class has its target number of images afterwards
+    """
     label_path = os.path.join(OUTPUT_DIR, label)
     csv_file = os.path.join(OUTPUT_DIR, f"{label}_labels.csv")
     if not os.path.exists(label_path) or not os.path.isdir(label_path):
@@ -444,7 +462,8 @@ def fix_missing_images(label, details, original_images, get_target_count_fn):
         logging.error(f"Error while loading the CSV for {label}: {e}")
         return False
 
-    image_files = [f for f in os.listdir(label_path) if f.lower().endswith(('.jpg', '.jpeg', '.png'))]
+    image_files = [f for f in os.listdir(label_path)
+                   if f.lower().endswith(('.jpg', '.jpeg', '.png'))]
     target_count = get_target_count_fn(label)
     missing_count = target_count - len(image_files)
     if missing_count <= 0:
@@ -491,7 +510,8 @@ def fix_missing_images(label, details, original_images, get_target_count_fn):
                     new_records.append({"image_name": new_name, "label": label})
                     generated_count += 1
                     if generated_count % 10 == 0:
-                        logging.info(f"  - {generated_count}/{missing_count} missing images created")
+                        logging.info(
+                            f"  - {generated_count}/{missing_count} missing images created")
             else:
                 logging.warning(f"Source image does not exist: {img_path}")
             attempt_count += 1
@@ -505,7 +525,8 @@ def fix_missing_images(label, details, original_images, get_target_count_fn):
             updated_df = pd.concat([df_csv, new_df], ignore_index=True)
             updated_df.to_csv(csv_file, index=False)
             logging.info(f"Added {len(new_records)} new images to the CSV")
-            image_files = [f for f in os.listdir(label_path) if f.lower().endswith(('.jpg', '.jpeg', '.png'))]
+            image_files = [f for f in os.listdir(label_path)
+                           if f.lower().endswith(('.jpg', '.jpeg', '.png'))]
             logging.info(f"Current number of images: {len(image_files)}/{target_count}")
             return len(image_files) == target_count
         except Exception as e:
@@ -516,6 +537,7 @@ def fix_missing_images(label, details, original_images, get_target_count_fn):
         return False
 
 
+# === SUMMARY, VALIDATION AND REPAIR ===
 logging.info("\n🏁 Summary:")
 logging.info(f"Total number of original images: {total_original_images}")
 logging.info(f"Total number of augmented images: {total_augmented_images}")
@@ -541,7 +563,8 @@ if not validation_result:
         if not details["valid"]:
             logging.info(f"Repairing class {label} with problem: {details['problem']}")
             if details["images_count"] < get_target_count(label):
-                fixed = fix_missing_images(label, details, original_images_by_class, get_target_count)
+                fixed = fix_missing_images(
+                    label, details, original_images_by_class, get_target_count)
                 if fixed:
                     fixed_classes.append(label)
                     logging.info(f"✅ Class {label} repaired successfully")

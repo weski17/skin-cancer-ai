@@ -9,7 +9,6 @@ Usage: ``python3 scripts/summarize_results.py`` (writes ``results/summary.md``)
 import json
 
 import _bootstrap  # noqa: F401
-
 from skin_cancer.paths import RESULTS_DIR
 
 #: Dataset versions, recognizable by the number of test images.
@@ -19,12 +18,12 @@ VERSIONS = {
 }
 
 
-def percent(value):
+def percent(value: float) -> str:
     """Share as a percentage with two decimal places."""
     return f"{100 * value:.2f}%"
 
 
-def load_runs():
+def load_runs() -> list[dict]:
     """Reads all result files and extracts the key figures."""
     runs = []
     for path in sorted((RESULTS_DIR / "experiments").glob("*/model_results.json")):
@@ -41,11 +40,16 @@ def load_runs():
     return runs
 
 
-def to_markdown(runs):
+def to_markdown(runs: list[dict]) -> str:
     """One table per dataset version, sorted by test accuracy in descending order."""
-    lines = ["# Results overview", "", "Generated with `python3 scripts/summarize_results.py`. One run per variant."]
+    lines = [
+        "# Results overview",
+        "",
+        "Generated with `python3 scripts/summarize_results.py`. One run per variant.",
+    ]
     for size, title in VERSIONS.items():
-        selected = sorted((r for r in runs if r["test_size"] == size), key=lambda r: -r["test_accuracy"])
+        selected = sorted((r for r in runs if r["test_size"] == size),
+                          key=lambda r: -r["test_accuracy"])
         lines += [
             "",
             f"## Dataset {title}, {size:,} test images",
@@ -63,7 +67,7 @@ def to_markdown(runs):
     return "\n".join(lines) + "\n"
 
 
-def main():
+def main() -> None:
     """Writes ``results/summary.md`` and prints the report."""
     report = to_markdown(load_runs())
     (RESULTS_DIR / "summary.md").write_text(report, encoding="utf-8")

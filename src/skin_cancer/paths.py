@@ -11,7 +11,8 @@ from pathlib import Path
 #: Repository root (``src/skin_cancer/paths.py`` -> three levels up).
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
-#: Data folder (``SKIN_CANCER_DATA_DIR``): ``processed/``, ``balanced_4081_augmented/``, ``model_data/``.
+#: Data folder (``SKIN_CANCER_DATA_DIR``), containing ``processed/``,
+#: ``balanced_4081_augmented/`` and ``model_data/``.
 DATA_DIR = Path(os.environ.get("SKIN_CANCER_DATA_DIR", REPO_ROOT / "data"))
 
 #: ``.npy`` files produced by ``scripts/prepare_npy.py`` (not versioned).
