@@ -35,9 +35,20 @@ src/skin_cancer/
   paths.py    paths relative to the repository
   data.py     DataGenerator (memory mapping)
   models.py   CNN variants and MODEL_DICT
+  plotting.py figures of a run (house style)
   train.py    GPU setup, training, evaluation, figures
 scripts/      command-line entry points
 ```
+
+To redraw the figures of saved runs (no TensorFlow needed):
+
+```bash
+python3 scripts/plot_results.py results/experiments/create_leaky_relu_model_l2_batchnorm_D35_D6_v2 --language de
+```
+
+The figures use Cormorant Garamond and DM Sans if the fonts are installed or their TTF files
+are in `fonts/` (or `SKIN_CANCER_FONT_DIR`), otherwise DejaVu. The confusion matrix is only
+redrawn for runs whose counts are stored (`model_results.json` or `confusion_matrix.json`).
 
 Environment variables:
 

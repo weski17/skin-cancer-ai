@@ -20,9 +20,7 @@ import time
 from datetime import datetime
 from typing import Optional
 
-import matplotlib.pyplot as plt
 import numpy as np
-import seaborn as sns
 import tensorflow as tf
 from sklearn.metrics import (classification_report, confusion_matrix,
                              precision_recall_fscore_support)
@@ -30,6 +28,8 @@ from sklearn.metrics import (classification_report, confusion_matrix,
 from skin_cancer.data import DataGenerator
 from skin_cancer.models import MODEL_DICT
 from skin_cancer.paths import NPY_DIR, RUNS_DIR
+from skin_cancer.plotting import (plot_class_distribution, plot_class_metrics,
+                                  plot_confusion_matrix, plot_training_history)
 
 # GPU configuration
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"
@@ -167,31 +167,7 @@ def train_model(model_key: str) -> Optional[tuple[tf.keras.Model, dict]]:
 
     # Create visualizations
     # 1. Training and validation curves
-    plt.figure(figsize=(12, 5))
-
-    # Accuracy
-    plt.subplot(1, 2, 1)
-    plt.plot(history.history['accuracy'], label='Training')
-    plt.plot(history.history['val_accuracy'], label='Validation')
-    plt.title('Model Accuracy')
-    plt.xlabel('Epoch')
-    plt.ylabel('Accuracy')
-    plt.legend()
-    plt.grid(True, linestyle='--', alpha=0.7)
-
-    # Loss
-    plt.subplot(1, 2, 2)
-    plt.plot(history.history['loss'], label='Training')
-    plt.plot(history.history['val_loss'], label='Validation')
-    plt.title('Model Loss')
-    plt.xlabel('Epoch')
-    plt.ylabel('Loss')
-    plt.legend()
-    plt.grid(True, linestyle='--', alpha=0.7)
-
-    plt.tight_layout()
-    plt.savefig(os.path.join(viz_dir, 'training_history.png'), dpi=150)
-    plt.close()
+    plot_training_history(history.history, os.path.join(viz_dir, 'training_history.png'))
 
     # 2. Visualize the model architecture
     try:
@@ -241,53 +217,18 @@ def train_model(model_key: str) -> Optional[tuple[tf.keras.Model, dict]]:
     # 3. Create the visualization of the per-class metrics
     class_names_list = [idx_to_class[i] for i in range(len(precision))]
 
-    # Precision, recall, F1 score visualization
-    plt.figure(figsize=(14, 8))
-    x = np.arange(len(class_names_list))
-    width = 0.25
-
-    plt.bar(x - width, precision, width, label='Precision')
-    plt.bar(x, recall, width, label='Recall')
-    plt.bar(x + width, f1, width, label='F1-Score')
-
-    plt.xlabel('Skin lesion class')
-    plt.ylabel('Score')
-    plt.title(f'Per-class metrics - {model_name}')
-    plt.xticks(x, class_names_list, rotation=45, ha='right')
-    plt.legend()
-    plt.grid(True, linestyle='--', alpha=0.7)
-    plt.tight_layout()
-    plt.savefig(os.path.join(viz_dir, 'class_metrics.png'), dpi=300)
-    plt.close()
+    plot_class_metrics(class_names_list, precision, recall, f1,
+                       os.path.join(viz_dir, 'class_metrics.png'), model_name)
 
     # 4. Support visualization (number of test samples per class)
-    plt.figure(figsize=(12, 6))
-    plt.bar(class_names_list, support)
-    plt.xlabel('Skin lesion class')
-    plt.ylabel('Number of test images')
-    plt.title(f'Test data distribution - {model_name}')
-    plt.xticks(rotation=45, ha='right')
-    plt.grid(True, linestyle='--', alpha=0.7)
-    plt.tight_layout()
-    plt.savefig(os.path.join(viz_dir, 'class_distribution.png'), dpi=300)
-    plt.close()
+    plot_class_distribution(class_names_list, support,
+                            os.path.join(viz_dir, 'class_distribution.png'), model_name)
 
     # 5. Confusion matrix
     cm = confusion_matrix(y_true, y_pred)
 
-    plt.figure(figsize=(10, 8))
-    sns.heatmap(cm, annot=True, fmt="d", cmap="Blues",
-                xticklabels=class_names_list,
-                yticklabels=class_names_list)
-
-    plt.xlabel("Predicted class")
-    plt.ylabel("True class")
-    plt.title(f"Confusion matrix - {model_name}")
-    plt.tight_layout()
-
     conf_matrix_path = os.path.join(viz_dir, 'confusion_matrix.png')
-    plt.savefig(conf_matrix_path, dpi=300)
-    plt.close()
+    plot_confusion_matrix(cm, class_names_list, conf_matrix_path, model_name)
     print(f"Confusion matrix saved to: {conf_matrix_path}")
 
     # Count parameters
@@ -381,6 +322,7 @@ def train_model(model_key: str) -> Optional[tuple[tf.keras.Model, dict]]:
             "recall": recall.tolist(),
             "f1": f1.tolist(),
             "support": support.tolist(),
+            "confusion_matrix": cm.tolist(),
             "detailed_report": class_report
         },
         "history": {
